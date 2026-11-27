@@ -39,7 +39,7 @@
   },
   "navigation": {
     "about": "Über uns",
-    "services": "Services",
+    "services": "Leistungen",
     "pricing": "Preise",
     "contact": "Kontakt",
     "registration": "Registrierung",
@@ -58,7 +58,7 @@
     "company": "Unternehmen",
     "home": "Startseite",
     "about": "Über uns",
-    "services": "Services",
+    "services": "Leistungen",
     "contact": "Kontakt",
     "superAdminDashboard": "Super-Admin-Dashboard",
     "restaurantAdminDashboard": "Restaurant-Admin-Dashboard",
@@ -72,11 +72,11 @@
   },
   "home": {
     "hero": {
-      "badge": "Für Food-Unternehmen entwickelt",
-      "titleLineOne": "Das komplette Restaurant-Management",
-      "titleLineTwo": "System, das alles übernimmt.",
+      "badge": "Für Gastronomiebetriebe entwickelt",
+      "titleLineOne": "Das vollständige Restaurantmanagement-",
+      "titleLineTwo": "System, das alle Abläufe abdeckt.",
       "descriptionLineOne": "Stärken Sie Ihre Marke und kontrollieren Sie Ihren Umsatz.",
-      "descriptionLineTwo": "Starten Sie Ihre eigene Food-Bestell-App in Tagen, nicht Monaten.",
+      "descriptionLineTwo": "Starten Sie Ihre eigene Bestell-App im eigenen Markenauftritt – in wenigen Tagen statt Monaten.",
       "primaryCta": "Loslegen",
       "secondaryCta": "Demo anfordern",
       "totalIncome": "Gesamteinnahmen",
@@ -85,6 +85,14 @@
         "pasta": "Pasta",
         "donuts": "Donuts",
         "burger": "Burger"
+      },
+      "alt": {
+        "mobileApp": "Mobile DeliveryWay-App",
+        "users": "Restaurantgäste",
+        "menuItem": "Menüeintrag",
+        "pizza": "Pizza",
+        "arrow": "",
+        "hotDog": "Hotdog"
       }
     },
     "sectionTwo": {
@@ -145,17 +153,18 @@
       "features": {
         "createAccount": {
           "title": "Restaurantkonto erstellen",
-          "description": "Richten Sie Ihren digitalen Store in Minuten ein. Laden Sie Ihr Menü hoch, definieren Sie Preise, fügen Sie Bilder hinzu und empfangen Sie sofort Bestellungen über unseren automatisierten Onboarding-Ablauf."
+          "description": "Richten Sie Ihren digitalen Onlineshop in wenigen Minuten ein. Laden Sie Ihre Speisekarte hoch, legen Sie Preise fest, fügen Sie Produktbilder hinzu und nehmen Sie über unseren automatisierten Einrichtungsprozess sofort Bestellungen entgegen."
         },
         "realTimeOrders": {
           "title": "Bestellungen in Echtzeit verwalten",
-          "description": "Verfolgen Sie neue Bestellungen, angenommene Bestellungen, Fahrerzuweisungen und Lieferfortschritt - alles live aktualisiert und auf allen Geräten synchron."
+          "description": "Verfolgen Sie neue und angenommene Bestellungen, Fahrerzuweisungen und den Lieferfortschritt in Echtzeit. Alle Geräte bleiben dabei synchronisiert."
         },
         "support": {
-          "title": "24/7 Support für Restaurants",
-          "description": "Erhalten Sie jederzeit priorisierte Hilfe. Von technischem Support bis Menüoptimierung sorgt unser Team dafür, dass Ihre Abläufe reibungslos laufen."
+          "title": "Rund-um-die-Uhr-Support für Restaurants",
+          "description": "Sie erhalten jederzeit bevorzugte Unterstützung. Von technischer Hilfe bis zur Optimierung Ihrer Speisekarte sorgt unser Supportteam für reibungslose Abläufe."
         }
-      }
+      },
+      "imageAlt": "Mobile App für Restaurantlieferungen"
     },
     "sectionSix": {
       "titleLineOne": "Restaurantwachstum",
@@ -241,15 +250,19 @@
   },
   "about": {
     "hero": {
-      "badge": "Food-Unternehmen stärken",
+      "badge": "Gastronomiebetriebe stärken",
       "titleLineOne": "Unsere Mission:",
       "titleLineTwo": "Revolutionieren",
       "titleLineThree": "wie die Welt isst.",
-      "description": "Wir bauen die Infrastruktur, mit der Restaurants jeder Größe in einer digital geprägten Welt erfolgreich sein können. Von kleinen Cafes bis zu globalen Franchise-Unternehmen liefern wir die Werkzeuge, um jedes Detail nahtlos zu verwalten.",
+      "description": "Wir schaffen die Infrastruktur, mit der Restaurants jeder Größe in einer digital geprägten Welt erfolgreich arbeiten können. Von kleinen Cafés bis zu internationalen Franchise-Unternehmen bieten wir die Werkzeuge, um alle Abläufe nahtlos zu steuern.",
       "partnersLabel": "Globale Partner vertrauen uns",
       "imageOverlayEyebrow": "Innovation in jedem Gericht",
       "imageOverlayTitle": "Der Kern unserer Abläufe",
-      "growthFactor": "Wachstumsfaktor"
+      "growthFactor": "Wachstumsfaktor",
+      "alt": {
+        "customer": "Kunde {number}",
+        "food": "Zubereitetes Gericht"
+      }
     },
     "journey": {
       "title": "Unsere Reise",
@@ -287,7 +300,7 @@
         "description": "Fokussiert auf den Ausbau unserer globalen Präsenz und operative Exzellenz."
       },
       "elena": {
-        "role": "Head of Product",
+        "role": "Leitung Produktentwicklung",
         "description": "Gestaltet intuitive Erlebnisse für Köche und Kunden."
       }
     },
@@ -346,10 +359,11 @@
       "title": "Von Köchen entwickelt, für Köche.",
       "description": "Wir kennen die Hitze der Küche. Deshalb haben wir unsere Oberfläche blitzschnell, gut sichtbar und unglaublich einfach gestaltet - selbst während der hektischsten Abendservices.",
       "features": {
-        "uptime": "99,9% Uptime-Zuverlässigkeit",
-        "prioritySupport": "24/7 Prioritäts-Supportline",
-        "mobileFirst": "Mobile-first Design für Verwaltung unterwegs"
-      }
+        "uptime": "99,9 % zuverlässige Verfügbarkeit",
+        "prioritySupport": "Bevorzugter Support rund um die Uhr",
+        "mobileFirst": "Für die mobile Verwaltung unterwegs optimiert"
+      },
+      "imageAlt": "Koch bei der Arbeit in einer Restaurantküche"
     },
     "stats": {
       "locationsSupported": {
@@ -360,8 +374,8 @@
       }
     },
     "requestDemo": {
-      "title": "Individuelle Enterprise-Lösungen",
-      "description": "Betreiben Sie eine Restaurantgruppe oder nationale Kette? Wir bieten maßgeschneiderte Workflows, Konsolidierung für mehrere Standorte und erweiterte Reporting-Tools, die mit Ihrem Wachstum skalieren.",
+      "title": "Individuelle Lösungen für Restaurantgruppen",
+      "description": "Betreiben Sie eine Restaurantgruppe oder eine überregionale Kette? Wir bieten maßgeschneiderte Arbeitsabläufe, eine standortübergreifende Konsolidierung und erweiterte Berichte, die mit Ihrem Unternehmen wachsen.",
       "formTitle": "Individuelle Demo anfordern"
     },
     "operationalExcellence": {
@@ -511,7 +525,7 @@
         }
       },
       "professional": {
-        "name": "Professional",
+        "name": "Profi",
         "description": "Optimiert für wachsende Full-Service-Restaurants.",
         "buttonText": "Kostenlose Testversion starten",
         "features": {
@@ -562,16 +576,16 @@
           "name": "Mitarbeiterplanung"
         },
         "mobileManagementApp": {
-          "name": "Mobile Management App"
+          "name": "Mobile Verwaltungs-App"
         },
         "financialReporting": {
           "name": "Finanzberichte"
         }
       },
       "values": {
-        "basic": "Basic",
-        "advanced": "Advanced",
-        "advancedApi": "Advanced + API",
+        "basic": "Basis",
+        "advanced": "Erweitert",
+        "advancedApi": "Erweitert + API",
         "weekly": "Wöchentlich",
         "realTime": "Echtzeit",
         "realTimeCustom": "Echtzeit + individuell"
@@ -595,6 +609,30 @@
       "hiddenFees": {
         "question": "Gibt es versteckte Einrichtungsgebühren?",
         "answer": "Nein. Wir glauben an transparente Preise. Es gibt keine verpflichtenden Implementierungsgebühren. Individuelles Onboarding ist für Enterprise-Teams bei Bedarf verfügbar."
+      }
+    },
+    "dynamicPlan": {
+      "startRegistration": "Registrierung starten",
+      "descriptionFallback": "Paket für den Betrieb Ihres Restaurants.",
+      "billing": "Abrechnung: {model}",
+      "commission": "Provision: {type}",
+      "fixedCommission": "Feste Provision: {currency} {amount}",
+      "commissionCap": "Provisionsobergrenze: {currency} {amount}",
+      "vat": "MwSt.: {value} %",
+      "payout": "Auszahlung: {cycle}",
+      "trial": "{days, plural, one {# Testtag} other {# Testtage}}",
+      "viewTerms": "Bedingungen ansehen",
+      "values": {
+        "subscription": "Abonnement",
+        "commission": "Provision",
+        "hybrid": "Kombiniert",
+        "monthly": "Monatlich",
+        "yearly": "Jährlich",
+        "weekly": "Wöchentlich",
+        "daily": "Täglich",
+        "percentage": "Prozentual",
+        "fixed": "Festbetrag",
+        "perOrder": "Pro Bestellung"
       }
     }
   },
@@ -707,7 +745,116 @@
       "title": "Support-Kontakt"
     },
     "branding": {
-      "title": "Branding"
+      "title": "Branding",
+      "intro": "Die Standardwerte für das Branding im Adminbereich sind vorausgefüllt. Öffnen Sie die erweiterten Gruppen nur, wenn Sie zusätzliche Einstellungen benötigen.",
+      "storefrontSample": "Vorschau des Onlineshops",
+      "featured": "Empfohlen",
+      "newLabel": "Neu",
+      "advancedTitle": "Erweiterte Branding-Optionen",
+      "sections": {
+        "typographyTitle": "Typografie und Layout",
+        "typographyDescription": "Schriftarten, Schaltflächenstil sowie Karten- oder Listendarstellung.",
+        "darkTitle": "Farbpalette für den Dunkelmodus",
+        "darkDescription": "Farben für den System- oder Dunkelmodus und einen alternativen Kontrast des Onlineshops.",
+        "appTitle": "App und Kasse",
+        "appDescription": "Konfigurieren Sie das Verhalten des Onlineshops, Beschriftungen und die Darstellung der Kasse.",
+        "assetsTitle": "Markenmedien",
+        "assetsDescription": "Fügen Sie Markenmedien und Logos für ein vollständiges Branding des Onlineshops hinzu."
+      },
+      "controls": {
+        "primary": "Primärfarbe",
+        "accent": "Akzentfarbe",
+        "background": "Hintergrund",
+        "primaryBrandColor": "Primäre Markenfarbe",
+        "secondaryColor": "Sekundärfarbe",
+        "accentColor": "Akzentfarbe",
+        "backgroundColor": "Hintergrundfarbe",
+        "textColor": "Textfarbe",
+        "borderRadius": "Eckenradius",
+        "bodyFont": "Schriftart für Fließtext",
+        "headingFont": "Schriftart für Überschriften",
+        "buttonStyle": "Schaltflächenstil",
+        "themeMode": "Darstellungsmodus",
+        "homeLayout": "Layout der Startseite",
+        "menuCardStyle": "Stil der Menükarten",
+        "darkPrimary": "Primäre Markenfarbe im Dunkelmodus",
+        "darkSecondary": "Sekundärfarbe im Dunkelmodus",
+        "darkAccent": "Akzentfarbe im Dunkelmodus",
+        "darkBackground": "Hintergrundfarbe im Dunkelmodus",
+        "darkText": "Textfarbe im Dunkelmodus",
+        "showTagline": "Slogan anzeigen",
+        "showHero": "Titelbild anzeigen",
+        "appSplash": "Farbe des App-Startbildschirms",
+        "statusBar": "Farbe der Statusleiste",
+        "bottomNav": "Farbe der unteren Navigation",
+        "checkoutLogo": "Logo im Kassenbereich",
+        "checkoutSupport": "Supportkontakt im Kassenbereich",
+        "checkoutSuccessMessage": "Erfolgsmeldung nach dem Kauf",
+        "checkoutHighlight": "Hervorhebungsfarbe im Kassenbereich",
+        "checkoutSuccess": "Erfolgsfarbe im Kassenbereich",
+        "checkoutWarning": "Warnfarbe im Kassenbereich",
+        "checkoutError": "Fehlerfarbe im Kassenbereich",
+        "restaurantLogoUrl": "URL des Restaurantlogos",
+        "coverImageUrl": "URL des Titelbilds",
+        "heroBannerUrl": "URL des Titelbanners",
+        "placeholderImageUrl": "URL des Platzhalterbilds",
+        "faviconUrl": "Favicon-URL",
+        "primaryLogoUrl": "URL des primären Logos",
+        "compactLogoUrl": "URL des kompakten Logos",
+        "assetFaviconUrl": "URL des Medien-Favicons",
+        "lightLogoUrl": "Logo für helle Hintergründe",
+        "darkLogoUrl": "Logo für dunkle Hintergründe"
+      },
+      "options": {
+        "defaultSans": "Onest / System Sans (Standard)",
+        "systemUi": "Systemschrift",
+        "serif": "Serifenschrift",
+        "rounded": "Abgerundet",
+        "soft": "Weich",
+        "pill": "Pillenform",
+        "sharp": "Eckig",
+        "hero": "Großes Titelbild",
+        "compact": "Kompakt",
+        "grid": "Raster",
+        "imageTop": "Bild oben",
+        "imageLeft": "Bild links",
+        "minimal": "Minimalistisch",
+        "light": "Hell",
+        "dark": "Dunkel",
+        "system": "Systemeinstellung"
+      },
+      "alt": {
+        "tenantLogo": "Vorschau des Mandantenlogos",
+        "restaurantLogo": "Vorschau des Restaurantlogos"
+      },
+      "hexValue": "Hexadezimalwert für {label}",
+      "checkoutSuccessPlaceholder": "Vielen Dank für Ihre Bestellung.",
+      "examples": {
+        "tenantName": "Indus Foods Group",
+        "tenantBio": "Führende Gastronomiegruppe in Südasien.",
+        "restaurantName": "KFC Pakistan",
+        "tagline": "Einfach zum Fingerlecken"
+      },
+      "descriptions": {
+        "primary": "Schaltflächen, aktive Zustände und Hervorhebungen im Kassenbereich.",
+        "secondary": "Ergänzende Typografie und dunkle Akzente.",
+        "accent": "Abzeichen, Aktionen, Warnungen und sekundäre Handlungsaufforderungen.",
+        "background": "Standardhintergrund des Onlineshops und der App.",
+        "text": "Gut lesbare Textfarbe für den hellen Modus.",
+        "radius": "Verwenden Sie Pixelwerte wie 12px, um den Standardwerten des Adminbereichs zu entsprechen.",
+        "advanced": "Öffnen Sie diesen Bereich, um Typografie, Dunkelmodus, App, Kasse und Markenmedien anzupassen.",
+        "bodyFont": "Schriftart für Fließtext im gesamten Onlineshop.",
+        "headingFont": "Schriftart für Überschriften im Onlineshop.",
+        "buttonStyle": "Bevorzugte Form der primären Schaltflächen.",
+        "themeMode": "Standard-Farbmodus des Onlineshops.",
+        "homeLayout": "Hauptlayout der Startseite des Onlineshops.",
+        "menuCards": "Darstellungsstil der Menüeinträge.",
+        "showTagline": "Slogan des Restaurants in App und Onlineshop anzeigen.",
+        "showHero": "Titelbanner auf der Kunden-Startseite anzeigen.",
+        "checkoutLogo": "Markenlogo während des Bezahlvorgangs anzeigen.",
+        "checkoutSupport": "Supportkontakt während des Bezahlvorgangs anzeigen.",
+        "successMessage": "Meldung nach einer erfolgreichen Bestellung."
+      }
     },
     "branch": {
       "basic": {
@@ -970,7 +1117,27 @@
           "autoAcceptDescription": "Eingehende Bestellungen automatisch annehmen",
           "estimatedPrepTimeLabel": "Geschätzte Zubereitungszeit (Minuten)",
           "estimatedPrepTimePlaceholder": "Zubereitungszeit"
+        },
+        "validation": {
+          "postalRequired": "Fügen Sie mindestens eine Postleitzahlregel mit Postleitzahl und Liefergebühr hinzu.",
+          "postalDuplicate": "Postleitzahlregeln dürfen keine doppelten Postleitzahlen enthalten.",
+          "distanceInvalid": "Fügen Sie gültige Entfernungsbereiche mit Start- und Endentfernung in Kilometern sowie einer Liefergebühr hinzu.",
+          "distanceOverlap": "Entfernungsbereiche dürfen sich nicht überschneiden.",
+          "zoneInvalid": "Fügen Sie mindestens eine Lieferzone mit Name, Gebühr und drei Kartenpunkten hinzu."
         }
+      },
+      "experience": {
+        "eyebrow": "Optionale Filialeinstellungen",
+        "title": "Einstellungen für das Filialerlebnis",
+        "description": "Betriebliche Standardwerte für den Start sind vorausgefüllt. Für Benutzer bleiben sie optional; das vollständige Einstellungsobjekt wird dennoch an das Backend gesendet.",
+        "tableReservations": "Tischreservierungen (optional)",
+        "tableReservationsDescription": "Erlauben Sie Gästen, Tischreservierungen anzufragen.",
+        "autoAcceptReservations": "Reservierungen automatisch annehmen (optional)",
+        "autoAcceptReservationsDescription": "Aktivierte Reservierungen werden automatisch bestätigt.",
+        "deliveryTime": "Lieferzeit (Minuten, optional)",
+        "tableCount": "Anzahl der Tische (optional)",
+        "phone": "Telefonnummer der Filiale (optional)",
+        "whatsapp": "WhatsApp der Filiale (optional)"
       }
     },
     "fields": {
@@ -1101,7 +1268,8 @@
       "chooseUniqueUsername": "Wählen Sie einen eindeutigen Benutzernamen für Ihre Store-URL",
       "suggestions": "Vorschläge",
       "previewUrl": "Vorschau-URL-Link",
-      "publishStore": "Store veröffentlichen"
+      "publishStore": "Store veröffentlichen",
+      "example": "Beispiel"
     },
     "published": {
       "successBadge": "Store-Einrichtung erfolgreich abgeschlossen",
@@ -1165,8 +1333,19 @@
         "mainBranch": "Hauptfiliale",
         "yourRestaurant": "Ihr Restaurant",
         "notAvailable": "Nicht verfügbar"
+      },
+      "visibility": {
+        "showPassword": "Passwort anzeigen",
+        "hidePassword": "Passwort ausblenden"
+      },
+      "pending": {
+        "badge": "E-Mail-Adresse bestätigt",
+        "title": "Einrichtungsdaten gespeichert",
+        "description": "Ihr Restaurant-Arbeitsbereich wurde erstellt und die E-Mail-Bestätigung ist abgeschlossen. Paketzahlung und Kontofreigabe werden noch geprüft.",
+        "status": "Freigabe ausstehend"
       }
-    }
+    },
+    "userProfileAlt": "Vorschau des Profilbilds"
   },
   "forms": {
     "fields": {
@@ -1297,5 +1476,81 @@
     "uploadUrlFailed": "Upload-URL konnte nicht abgerufen werden",
     "invalidPresignedResponse": "Ungültige Presigned-Antwort",
     "uploadFailed": "Upload fehlgeschlagen"
+  },
+  "metadata": {
+    "title": "DeliveryWay | Lieferplattform für Restaurants",
+    "description": "DeliveryWay bietet Restaurants alle Werkzeuge, um Bestellungen, Lieferungen, Kunden und Betriebsabläufe auf einer Plattform zu verwalten."
+  },
+  "packagePayment": {
+    "pending": "Ausstehend",
+    "errors": {
+      "missingSubscription": "Die Abonnement-ID fehlt. Bitte registrieren Sie sich erneut.",
+      "missingSession": "Die Registrierungssitzung fehlt. Bitte registrieren Sie sich erneut.",
+      "startFailed": "Die Abonnementzahlung konnte nicht gestartet werden.",
+      "stripeSessionMissing": "Es wurde keine Stripe-Zahlungssitzung zurückgegeben.",
+      "missingToken": "Das Registrierungstoken fehlt. Bitte registrieren Sie sich erneut.",
+      "invalidOtp": "Bitte geben Sie den sechsstelligen Code ein, den wir an Ihre E-Mail-Adresse gesendet haben.",
+      "otpVerificationFailed": "Der Bestätigungscode konnte nicht verifiziert werden.",
+      "ownerEmailMissing": "Die E-Mail-Adresse des Inhabers wurde nicht gefunden. Bitte schließen Sie die Registrierung erneut ab.",
+      "resendFailed": "Der Bestätigungscode konnte nicht erneut gesendet werden.",
+      "paymentFormLoading": "Das Stripe-Zahlungsformular wird noch geladen.",
+      "confirmationFailed": "Die Zahlungsbestätigung ist fehlgeschlagen.",
+      "paymentNotConfirmed": "Die Zahlung konnte nicht bestätigt werden."
+    },
+    "toasts": {
+      "formReady": "Das sichere Zahlungsformular ist bereit.",
+      "emailVerified": "Die E-Mail-Adresse wurde erfolgreich bestätigt.",
+      "otpSent": "Wenn das Konto existiert, wurde ein Bestätigungscode gesendet.",
+      "paymentReceived": "Die Zahlung ist eingegangen. Ihr Konto wartet auf die abschließende Freigabe.",
+      "paymentProcessing": "Die Zahlung wird verarbeitet. Ihr Konto wartet weiterhin auf die Freigabe.",
+      "confirmationPending": "Die Zahlungsbestätigung steht noch aus. Bitte versuchen Sie es in Kürze erneut."
+    },
+    "verified": {
+      "title": "E-Mail-Adresse erfolgreich bestätigt",
+      "description": "Ihr Arbeitsbereich wurde erstellt und Ihre E-Mail-Adresse bestätigt. Schließen Sie unten die sichere Paketzahlung ab. Nach der Bestätigung durch Stripe bleibt Ihr Konto zur abschließenden Freigabe bei unserem Team."
+    },
+    "contactSupport": "Support kontaktieren",
+    "status": {
+      "badge": "Paketzahlung ausstehend",
+      "title": "Ihr Restaurant-Arbeitsbereich wurde erstellt",
+      "description": "Ihr Arbeitsbereich wurde erstellt. Für dieses Paket ist vor der abschließenden Aktivierung eine Rechnungs- oder manuelle Zahlung erforderlich. Bitte bestätigen Sie jetzt Ihre E-Mail-Adresse, damit Ihr Konto geprüft werden kann."
+    },
+    "labels": {
+      "plan": "Paket",
+      "amount": "Betrag",
+      "paymentStatus": "Zahlungsstatus:",
+      "subscriptionId": "Abonnement-ID",
+      "tenantId": "Mandanten-ID",
+      "notAvailable": "Nicht verfügbar",
+      "selectedPlan": "Ausgewähltes Paket"
+    },
+    "verification": {
+      "title": "Vor der Zahlung bestätigen",
+      "description": "Geben Sie zuerst den sechsstelligen Bestätigungscode ein. Nach der E-Mail-Bestätigung wird auf dieser Seite das sichere Stripe-Zahlungsformular für Ihr Abonnement angezeigt.",
+      "emailTitle": "E-Mail-Adresse jetzt bestätigen",
+      "emailDescription": "Geben Sie den Bestätigungscode ein, der an die E-Mail-Adresse des Inhabers gesendet wurde. Die Bestätigung kann zusammen mit der Paketzahlung abgeschlossen werden.",
+      "sentTo": "Bestätigungscode gesendet an {email}",
+      "placeholder": "Sechsstelligen Code eingeben",
+      "verified": "Bestätigt",
+      "verifying": "Wird bestätigt…",
+      "verify": "E-Mail-Adresse jetzt bestätigen",
+      "sending": "Code wird gesendet…",
+      "resend": "Code erneut senden",
+      "sessionMissing": "Die E-Mail-Bestätigungssitzung wurde in diesem Browser nicht gefunden. Falls Sie Ihre E-Mail-Adresse bereits bestätigt haben, können Sie mit dem Zahlungssupport fortfahren. Andernfalls starten Sie die Registrierung erneut, um einen neuen Bestätigungscode zu erhalten."
+    },
+    "invoiceSupport": "Support / Rechnungszahlung kontaktieren",
+    "createdSummary": "Ihr Restaurantprofil, Ihre Filiale, Ihr Inhaberkonto und Ihr Paketabonnement wurden erstellt. Nach der E-Mail-Bestätigung werden Zahlungsbestätigung und Kontofreigabe fortgesetzt.",
+    "online": {
+      "title": "Paket online bezahlen",
+      "description": "Schließen Sie die Zahlung für das ausgewählte Paket sicher ab. Fälliger Betrag: {amount}",
+      "preparing": "Wird vorbereitet…",
+      "ready": "Zahlungsformular bereit",
+      "start": "Sichere Zahlung starten",
+      "sessionMissing": "Die aktive Registrierungssitzung wurde in diesem Browser nicht gefunden. Bitte schließen Sie die Registrierung erneut ab, wenn Sie eine neue Online-Zahlung starten möchten.",
+      "received": "Die Zahlung ist eingegangen. Ihr Abonnement wird aktualisiert und Ihr Konto wartet auf die abschließende Freigabe.",
+      "confirming": "Wird bestätigt…",
+      "confirm": "Paketzahlung bestätigen"
+    },
+    "initialNote": "Erste Zahlung für das Paketabonnement"
   }
 }

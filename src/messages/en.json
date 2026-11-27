@@ -85,6 +85,14 @@
         "pasta": "Pasta",
         "donuts": "Donuts",
         "burger": "Burger"
+      },
+      "alt": {
+        "mobileApp": "DeliveryWay mobile app",
+        "users": "Restaurant customers",
+        "menuItem": "Menu item",
+        "pizza": "Pizza",
+        "arrow": "",
+        "hotDog": "Hot dog"
       }
     },
     "sectionTwo": {
@@ -155,7 +163,8 @@
           "title": "24/7 Support for Restaurants",
           "description": "Get priority assistance at any time. From technical help to menu optimization, our support team ensures your operations run smoothly."
         }
-      }
+      },
+      "imageAlt": "Restaurant delivery mobile app"
     },
     "sectionSix": {
       "titleLineOne": "Transforming",
@@ -249,7 +258,11 @@
       "partnersLabel": "Global Partners Trust Us",
       "imageOverlayEyebrow": "Innovation in every dish",
       "imageOverlayTitle": "The Core of Our Operations",
-      "growthFactor": "Growth Factor"
+      "growthFactor": "Growth Factor",
+      "alt": {
+        "customer": "Customer {number}",
+        "food": "Prepared dish"
+      }
     },
     "journey": {
       "title": "Our Journey",
@@ -349,7 +362,8 @@
         "uptime": "99.9% Uptime reliability",
         "prioritySupport": "24/7 Priority support line",
         "mobileFirst": "Mobile-first design for on-the-go management"
-      }
+      },
+      "imageAlt": "Chef working in a restaurant kitchen"
     },
     "stats": {
       "locationsSupported": {
@@ -596,6 +610,30 @@
         "question": "Are there any hidden setup fees?",
         "answer": "No. We believe in transparent pricing. There are no mandatory implementation fees. Custom onboarding is available for Enterprise teams if needed."
       }
+    },
+    "dynamicPlan": {
+      "startRegistration": "Start registration",
+      "descriptionFallback": "Package plan for your restaurant operations.",
+      "billing": "{model} billing",
+      "commission": "Commission: {type}",
+      "fixedCommission": "Fixed commission: {currency} {amount}",
+      "commissionCap": "Commission cap: {currency} {amount}",
+      "vat": "VAT: {value}%",
+      "payout": "Payout: {cycle}",
+      "trial": "{days, plural, one {# day trial} other {# day trial}}",
+      "viewTerms": "View terms",
+      "values": {
+        "subscription": "Subscription",
+        "commission": "Commission",
+        "hybrid": "Hybrid",
+        "monthly": "Monthly",
+        "yearly": "Yearly",
+        "weekly": "Weekly",
+        "daily": "Daily",
+        "percentage": "Percentage",
+        "fixed": "Fixed",
+        "perOrder": "Per order"
+      }
     }
   },
   "contact": {
@@ -707,7 +745,116 @@
       "title": "Support Contact"
     },
     "branding": {
-      "title": "Branding"
+      "title": "Branding",
+      "intro": "Admin panel branding defaults are prefilled. Open the advanced groups only if you need more control.",
+      "storefrontSample": "Storefront preview",
+      "featured": "Featured",
+      "newLabel": "New",
+      "advancedTitle": "Advanced branding options",
+      "sections": {
+        "typographyTitle": "Typography and layout",
+        "typographyDescription": "Font families, button style, and card or list display.",
+        "darkTitle": "Dark theme palette",
+        "darkDescription": "Colors for system or dark mode and an alternative storefront contrast.",
+        "appTitle": "App and checkout",
+        "appDescription": "Configure storefront behavior, labels, and checkout visuals.",
+        "assetsTitle": "Brand assets",
+        "assetsDescription": "Add brand assets and logos for complete storefront branding."
+      },
+      "controls": {
+        "primary": "Primary",
+        "accent": "Accent",
+        "background": "Background",
+        "primaryBrandColor": "Primary brand color",
+        "secondaryColor": "Secondary color",
+        "accentColor": "Accent color",
+        "backgroundColor": "Background color",
+        "textColor": "Text color",
+        "borderRadius": "Border radius",
+        "bodyFont": "Body font family",
+        "headingFont": "Heading font family",
+        "buttonStyle": "Button style",
+        "themeMode": "Theme mode",
+        "homeLayout": "Home layout",
+        "menuCardStyle": "Menu card style",
+        "darkPrimary": "Dark primary brand color",
+        "darkSecondary": "Dark secondary color",
+        "darkAccent": "Dark accent color",
+        "darkBackground": "Dark background color",
+        "darkText": "Dark text color",
+        "showTagline": "Show tagline",
+        "showHero": "Show hero banner",
+        "appSplash": "App splash color",
+        "statusBar": "Status bar color",
+        "bottomNav": "Bottom navigation color",
+        "checkoutLogo": "Checkout logo",
+        "checkoutSupport": "Checkout support contact",
+        "checkoutSuccessMessage": "Checkout success message",
+        "checkoutHighlight": "Checkout highlight color",
+        "checkoutSuccess": "Checkout success color",
+        "checkoutWarning": "Checkout warning color",
+        "checkoutError": "Checkout error color",
+        "restaurantLogoUrl": "Restaurant logo URL",
+        "coverImageUrl": "Cover image URL",
+        "heroBannerUrl": "Hero banner URL",
+        "placeholderImageUrl": "Placeholder image URL",
+        "faviconUrl": "Favicon URL",
+        "primaryLogoUrl": "Primary logo URL",
+        "compactLogoUrl": "Compact logo URL",
+        "assetFaviconUrl": "Asset favicon URL",
+        "lightLogoUrl": "Logo for light backgrounds",
+        "darkLogoUrl": "Logo for dark backgrounds"
+      },
+      "options": {
+        "defaultSans": "Onest / system sans (default)",
+        "systemUi": "System UI",
+        "serif": "Serif",
+        "rounded": "Rounded",
+        "soft": "Soft",
+        "pill": "Pill",
+        "sharp": "Sharp",
+        "hero": "Hero",
+        "compact": "Compact",
+        "grid": "Grid",
+        "imageTop": "Image above",
+        "imageLeft": "Image left",
+        "minimal": "Minimal",
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      },
+      "alt": {
+        "tenantLogo": "Tenant logo preview",
+        "restaurantLogo": "Restaurant logo preview"
+      },
+      "hexValue": "{label} hexadecimal value",
+      "checkoutSuccessPlaceholder": "Thank you for ordering from us.",
+      "examples": {
+        "tenantName": "Indus Foods Group",
+        "tenantBio": "Leading hospitality group in South Asia.",
+        "restaurantName": "KFC Pakistan",
+        "tagline": "It's Finger Lickin' Good"
+      },
+      "descriptions": {
+        "primary": "Buttons, active states, and checkout highlights.",
+        "secondary": "Supporting typography and dark accents.",
+        "accent": "Badges, promotions, warnings, and secondary calls to action.",
+        "background": "Default storefront and app background.",
+        "text": "Readable body text color for the light theme.",
+        "radius": "Use pixel values such as 12px to match the admin defaults.",
+        "advanced": "Open this panel to adjust typography, dark theme, app, checkout, and brand assets.",
+        "bodyFont": "Body font used across storefront surfaces.",
+        "headingFont": "Heading font for storefront titles.",
+        "buttonStyle": "Preferred shape for primary buttons.",
+        "themeMode": "Default storefront color mode.",
+        "homeLayout": "Main storefront landing layout.",
+        "menuCards": "Menu item presentation style.",
+        "showTagline": "Show the restaurant slogan in the app and storefront.",
+        "showHero": "Show the title banner on the customer homepage.",
+        "checkoutLogo": "Show the brand logo during checkout.",
+        "checkoutSupport": "Show the support contact during checkout.",
+        "successMessage": "Message shown after a successful order."
+      }
     },
     "branch": {
       "basic": {
@@ -970,7 +1117,27 @@
           "autoAcceptDescription": "Automatically accept incoming orders",
           "estimatedPrepTimeLabel": "Estimated Preparation Time (Minutes)",
           "estimatedPrepTimePlaceholder": "Preparation time"
+        },
+        "validation": {
+          "postalRequired": "Add at least one postal code rule with a postal code and delivery fee.",
+          "postalDuplicate": "Postal code rules cannot contain duplicate postal codes.",
+          "distanceInvalid": "Add valid distance bands with start and end distances in kilometres and a delivery fee.",
+          "distanceOverlap": "Distance bands cannot overlap.",
+          "zoneInvalid": "Add at least one delivery zone with a name, fee, and three map points."
         }
+      },
+      "experience": {
+        "eyebrow": "Optional branch controls",
+        "title": "Branch experience settings",
+        "description": "Operational launch defaults are prefilled. They remain optional for the user, but the complete settings object is still sent to the backend.",
+        "tableReservations": "Table reservations (optional)",
+        "tableReservationsDescription": "Allow customers to request table reservations.",
+        "autoAcceptReservations": "Automatically accept reservations (optional)",
+        "autoAcceptReservationsDescription": "Confirm reservations automatically when enabled.",
+        "deliveryTime": "Delivery time (minutes) (optional)",
+        "tableCount": "Number of tables (optional)",
+        "phone": "Branch phone (optional)",
+        "whatsapp": "Branch WhatsApp (optional)"
       }
     },
     "fields": {
@@ -1101,7 +1268,8 @@
       "chooseUniqueUsername": "Choose a unique username for your store URL",
       "suggestions": "Suggestions",
       "previewUrl": "Preview URL Link",
-      "publishStore": "Publish Store"
+      "publishStore": "Publish Store",
+      "example": "example"
     },
     "published": {
       "successBadge": "Store setup completed successfully",
@@ -1165,8 +1333,19 @@
         "mainBranch": "Main Branch",
         "yourRestaurant": "Your Restaurant",
         "notAvailable": "Not available"
+      },
+      "visibility": {
+        "showPassword": "Show password",
+        "hidePassword": "Hide password"
+      },
+      "pending": {
+        "badge": "Email verified",
+        "title": "Setup details saved",
+        "description": "Your restaurant workspace has been created and email verification is complete. Package payment and account approval are still under review.",
+        "status": "Pending approval"
       }
-    }
+    },
+    "userProfileAlt": "Profile preview"
   },
   "forms": {
     "fields": {
@@ -1297,5 +1476,81 @@
     "uploadUrlFailed": "Failed to get upload URL",
     "invalidPresignedResponse": "Invalid presigned response",
     "uploadFailed": "Upload failed"
+  },
+  "metadata": {
+    "title": "DeliveryWay | Restaurant delivery platform",
+    "description": "DeliveryWay gives restaurants all the tools they need to manage orders, deliveries, customers, and operations on one platform."
+  },
+  "packagePayment": {
+    "pending": "Pending",
+    "errors": {
+      "missingSubscription": "Subscription ID is missing. Please register again.",
+      "missingSession": "Signup session is missing. Please register again.",
+      "startFailed": "Unable to start subscription payment",
+      "stripeSessionMissing": "Stripe payment session was not returned.",
+      "missingToken": "Signup token is missing. Please register again.",
+      "invalidOtp": "Please enter the 6-digit OTP sent to your email.",
+      "otpVerificationFailed": "OTP verification failed",
+      "ownerEmailMissing": "Owner email was not found. Please complete registration again.",
+      "resendFailed": "Unable to resend OTP.",
+      "paymentFormLoading": "Stripe payment form is still loading.",
+      "confirmationFailed": "Payment confirmation failed",
+      "paymentNotConfirmed": "Payment could not be confirmed."
+    },
+    "toasts": {
+      "formReady": "Secure payment form is ready.",
+      "emailVerified": "Email verified successfully.",
+      "otpSent": "If the account exists, an OTP has been sent.",
+      "paymentReceived": "Payment received. Your account is pending final approval.",
+      "paymentProcessing": "Payment is processing. Your account remains pending approval.",
+      "confirmationPending": "Payment confirmation is pending. Please check again shortly."
+    },
+    "verified": {
+      "title": "Email verified successfully",
+      "description": "Your workspace has been created and your email is verified. Complete the secure package payment below. Once Stripe confirms it, your account will remain with the team for final approval."
+    },
+    "contactSupport": "Contact support",
+    "status": {
+      "badge": "Package payment pending",
+      "title": "Your restaurant workspace has been created",
+      "description": "Your workspace has been created. This package requires invoice or manual payment before final activation. Please verify your email now so your account can continue through review."
+    },
+    "labels": {
+      "plan": "Plan",
+      "amount": "Amount",
+      "paymentStatus": "Payment status:",
+      "subscriptionId": "Subscription ID",
+      "tenantId": "Tenant ID",
+      "notAvailable": "Not available",
+      "selectedPlan": "Selected package plan"
+    },
+    "verification": {
+      "title": "Verify before payment",
+      "description": "Enter the 6-digit OTP first. After email verification, this page will show the secure Stripe payment form for your package subscription.",
+      "emailTitle": "Verify your email now",
+      "emailDescription": "Enter the OTP sent to the owner email. Verification can be completed alongside your package payment.",
+      "sentTo": "OTP sent to {email}",
+      "placeholder": "Enter 6-digit OTP",
+      "verified": "Verified",
+      "verifying": "Verifying…",
+      "verify": "Verify email now",
+      "sending": "Sending OTP…",
+      "resend": "Resend OTP",
+      "sessionMissing": "We could not find the email verification session in this browser. If you have already verified your email, you can continue with the payment support step. Otherwise, please restart registration to receive a new OTP."
+    },
+    "invoiceSupport": "Contact support / invoice payment",
+    "createdSummary": "Your restaurant profile, branch, owner account, and package subscription have been created. After email verification, payment confirmation and account approval will continue.",
+    "online": {
+      "title": "Pay for package online",
+      "description": "Complete the selected package payment securely. Amount due: {amount}",
+      "preparing": "Preparing…",
+      "ready": "Payment form ready",
+      "start": "Start secure payment",
+      "sessionMissing": "We could not find the active signup session in this browser. Please complete registration again if you need to start a new online payment.",
+      "received": "Payment received. Your subscription is being updated and your account is pending final approval.",
+      "confirming": "Confirming…",
+      "confirm": "Confirm package payment"
+    },
+    "initialNote": "Initial package subscription payment"
   }
 }

@@ -42,7 +42,7 @@ export function SectionFive() {
           <div className="relative flex justify-center lg:justify-end">
             <Image
               src="/assets/sectionFive/mobile.png"
-              alt="Restaurant delivery mobile app"
+              alt={t("home.sectionFive.imageAlt")}
               width={520}
               height={720}
               priority

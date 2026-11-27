@@ -634,7 +634,7 @@ export function BusinessOnboarding() {
         checkout: {
           showLogo: true,
           showSupportContact: true,
-          successMessage: "Thank you for ordering with us.",
+          successMessage: tRegister("branding.checkoutSuccessPlaceholder"),
           highlightColor: "#c1000a",
           successColor: "#00A63E",
           warningColor: "#F59E0B",

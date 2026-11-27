@@ -88,7 +88,7 @@ export function Hero() {
           ) : (
             <Image
               src="/assets/hero/iphone.png"
-              alt="Mobile App"
+              alt={t("alt.mobileApp")}
               width={378}
               height={760}
               priority
@@ -100,7 +100,7 @@ export function Hero() {
           <div className="absolute -right-20 bottom-20 hidden md:flex items-center gap-2 rounded-full bg-white px-3 py-2 text-gray-900 shadow-lg">
             <Image
               src="/assets/hero/users.png"
-              alt="Users"
+              alt={t("alt.users")}
               width={160}
               height={33}
             />
@@ -116,7 +116,7 @@ export function Hero() {
         {/* MENU ITEM CARD (DESKTOP ONLY) */}
         <Image
           src="/assets/hero/menu_item.png"
-          alt="Menu Item"
+          alt={t("alt.menuItem")}
           width={220}
           height={260}
           className="absolute left-70 bottom-17 z-20 hidden md:block "
@@ -128,7 +128,7 @@ export function Hero() {
           <div className="relative flex h-17 w-17 items-center justify-center rounded-full bg-white shadow-md overflow-hidden">
             <img
               src="/assets/hero/plain/hotdog.png"
-              alt="Hotdog"
+              alt={t("alt.hotDog")}
               className="h-14 w-14 object-contain"
             />
           </div>
@@ -141,7 +141,7 @@ export function Hero() {
 
         <img
           src="/assets/hero/pizza.png"
-          alt="Pizza"
+          alt={t("alt.pizza")}
           className="absolute right-106 -top-25 hidden md:block object-contain"
         />
         <div className="absolute right-60 -top-28 hidden md:flex flex-col items-center">
@@ -149,7 +149,7 @@ export function Hero() {
           <div className="relative flex h-17 w-17 items-center justify-center rounded-full bg-white shadow-md overflow-hidden">
             <img
               src="/assets/hero/plain/pasta.png"
-              alt="Pasta"
+              alt={t("foodLabels.pasta")}
               className="h-14 w-14 object-contain"
             />
           </div>
@@ -165,7 +165,7 @@ export function Hero() {
           <div className="relative flex h-17 w-17 items-center justify-center rounded-full bg-white shadow-md overflow-hidden">
             <img
               src="/assets/hero/plain/donuts.png"
-              alt="Donuts"
+              alt={t("foodLabels.donuts")}
               className="h-14 w-14 object-contain"
             />
           </div>
@@ -181,7 +181,7 @@ export function Hero() {
           <div className="flex h-17 w-17 items-center justify-center rounded-full bg-white shadow-lg overflow-hidden">
             <img
               src="/assets/hero/plain/burger.png"
-              alt="Burger"
+              alt={t("foodLabels.burger")}
               className="h-14 w-14 object-contain"
             />
           </div>
@@ -195,7 +195,7 @@ export function Hero() {
         {/* ARROW (DESKTOP ONLY) */}
         <img
           src="/assets/hero/arrow.png"
-          alt="Arrow"
+          alt=""
           className="absolute right-90 bottom-12 hidden md:block object-contain"
         />
       </div>

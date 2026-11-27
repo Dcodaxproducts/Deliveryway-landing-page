@@ -510,7 +510,7 @@ const handleProfileFileSelect = async (file: File) => {
           </label>
 
           <PremiumImageDropzone
-            alt="profile"
+            alt={tRegister("userProfileAlt")}
             helperText={tRegister("upload.helper2Mb")}
             isAvatar
             label={tRegister("user.profilePhoto.optionalLabel")}

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useAppLocale } from "@/hooks/useAppLocale";
 
 import { Plan, pricingHeaders } from "@/constants/pricing";
 import {
@@ -22,10 +23,10 @@ const isPackagePlan = (plan: Plan | PackagePlan): plan is PackagePlan => {
   return "id" in plan;
 };
 
-const formatPrice = (plan: PackagePlan) => {
+const formatPrice = (plan: PackagePlan, locale: string) => {
   const amount = Number(plan.planPrice);
   const price = Number.isFinite(amount)
-    ? new Intl.NumberFormat("en", {
+    ? new Intl.NumberFormat(locale, {
         style: "currency",
         currency: plan.currency,
         maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
@@ -43,6 +44,25 @@ const PlanCard = ({
   onSelect,
 }: PlanCardProps) => {
   const t = useTranslations();
+  const tDynamic = useTranslations("pricing.dynamicPlan");
+  const { locale } = useAppLocale();
+  const translatePlanLabel = (value: string) => {
+    const normalized = value.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    const keyByValue: Record<string, string> = {
+      subscription: "subscription",
+      commission: "commission",
+      hybrid: "hybrid",
+      monthly: "monthly",
+      yearly: "yearly",
+      weekly: "weekly",
+      daily: "daily",
+      percentage: "percentage",
+      fixed: "fixed",
+      per_order: "perOrder",
+    };
+    const key = keyByValue[normalized];
+    return key ? tDynamic(`values.${key}`) : formatPackagePlanLabel(value);
+  };
   const packagePlan = isPackagePlan(plan) ? plan : null;
   const staticPlan = plan as Plan;
   const isHighlighted =
@@ -58,12 +78,13 @@ const PlanCard = ({
     ? `/register?packagePlanId=${encodeURIComponent(packagePlan.id)}`
     : "/register";
   const buttonText =
-    actionLabel || (packagePlan ? "Start registration" : t(staticPlan.buttonTextKey));
+    actionLabel ||
+    (packagePlan ? tDynamic("startRegistration") : t(staticPlan.buttonTextKey));
   const description = packagePlan
-    ? packagePlan.description || "Package plan for your restaurant operations."
+    ? packagePlan.description || tDynamic("descriptionFallback")
     : t(staticPlan.descriptionKey);
   const period = packagePlan
-    ? `/${formatPackagePlanLabel(packagePlan.billingInterval).toLowerCase()}`
+    ? `/${translatePlanLabel(packagePlan.billingInterval).toLowerCase()}`
     : staticPlan.period;
 
   return (
@@ -95,36 +116,56 @@ const PlanCard = ({
       <div className="w-full pb-8">
         <div className="flex items-baseline gap-1">
           <span className="text-slate-900 text-4xl font-bold leading-10">
-            {packagePlan ? formatPrice(packagePlan) : staticPlan.price}
+            {packagePlan ? formatPrice(packagePlan, locale) : staticPlan.price}
           </span>
           {period && <span className="text-slate-500 text-base leading-6">{period}</span>}
         </div>
         {packagePlan && (
           <div className="mt-4 flex flex-col gap-2 text-sm text-slate-600">
-            <span>{formatPackagePlanLabel(packagePlan.billingModel)} billing</span>
+            <span>
+              {tDynamic("billing", {
+                model: translatePlanLabel(packagePlan.billingModel),
+              })}
+            </span>
             {packagePlan.commissionType && (
               <span>
-                Commission: {formatPackagePlanLabel(packagePlan.commissionType)}
+                {tDynamic("commission", {
+                  type: translatePlanLabel(packagePlan.commissionType),
+                })}
                 {packagePlan.commissionPercentage ? ` ${packagePlan.commissionPercentage}%` : ""}
               </span>
             )}
             {packagePlan.commissionFixedAmount &&
               Number(packagePlan.commissionFixedAmount) > 0 && (
                 <span>
-                  Fixed commission: {packagePlan.currency}{" "}
-                  {packagePlan.commissionFixedAmount}
+                  {tDynamic("fixedCommission", {
+                    currency: packagePlan.currency,
+                    amount: packagePlan.commissionFixedAmount,
+                  })}
                 </span>
               )}
             {packagePlan.commissionCapAmount &&
               Number(packagePlan.commissionCapAmount) > 0 && (
                 <span>
-                  Commission cap: {packagePlan.currency}{" "}
-                  {packagePlan.commissionCapAmount}
+                  {tDynamic("commissionCap", {
+                    currency: packagePlan.currency,
+                    amount: packagePlan.commissionCapAmount,
+                  })}
                 </span>
               )}
-            {packagePlan.vatPercentage && <span>VAT: {packagePlan.vatPercentage}%</span>}
-            {packagePlan.payoutCycle && <span>Payout: {formatPackagePlanLabel(packagePlan.payoutCycle)}</span>}
-            {packagePlan.trialDays > 0 && <span>{packagePlan.trialDays} day trial</span>}
+            {packagePlan.vatPercentage && (
+              <span>{tDynamic("vat", { value: packagePlan.vatPercentage })}</span>
+            )}
+            {packagePlan.payoutCycle && (
+              <span>
+                {tDynamic("payout", {
+                  cycle: translatePlanLabel(packagePlan.payoutCycle),
+                })}
+              </span>
+            )}
+            {packagePlan.trialDays > 0 && (
+              <span>{tDynamic("trial", { days: packagePlan.trialDays })}</span>
+            )}
           </div>
         )}
       </div>
@@ -151,7 +192,7 @@ const PlanCard = ({
           rel="noreferrer"
           className="mb-4 text-sm font-semibold text-red-600 hover:text-red-700"
         >
-          View terms
+          {tDynamic("viewTerms")}
         </a>
       )}
 

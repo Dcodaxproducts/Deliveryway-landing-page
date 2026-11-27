@@ -136,10 +136,9 @@ export function OrdersPublishStep() {
                 {tRegister("publish.suggestions")}
               </p>
               <div className="grid grid-cols-2 gap-y-2 text-sm text-gray-600">
-                <span>example</span>
-                <span>example</span>
-                <span>example</span>
-                <span>example</span>
+                {Array.from({ length: 4 }, (_, index) => (
+                  <span key={index}>{tRegister("publish.example")}</span>
+                ))}
               </div>
             </div>
 

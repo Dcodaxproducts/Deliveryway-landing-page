@@ -145,52 +145,55 @@ const DEFAULT_FONT_FAMILY =
   "var(--font-onest), 'Onest', 'Onest Fallback', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
 const FONT_OPTIONS = [
-  { label: "Onest / System Sans (Default)", value: DEFAULT_FONT_FAMILY },
+  { labelKey: "defaultSans", value: DEFAULT_FONT_FAMILY },
   {
     label: "Poppins",
+    labelKey: null,
     value: "'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   },
   {
     label: "Barlow",
+    labelKey: null,
     value: "'Barlow', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   },
   {
     label: "Arimo",
+    labelKey: null,
     value: "'Arimo', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   },
   {
-    label: "System UI",
+    labelKey: "systemUi",
     value: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   },
   {
-    label: "Serif",
+    labelKey: "serif",
     value: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif",
   },
 ];
 
 const BUTTON_STYLE_OPTIONS = [
-  { label: "Rounded", value: "rounded" },
-  { label: "Soft", value: "soft" },
-  { label: "Pill", value: "pill" },
-  { label: "Sharp", value: "sharp" },
+  { labelKey: "rounded", value: "rounded" },
+  { labelKey: "soft", value: "soft" },
+  { labelKey: "pill", value: "pill" },
+  { labelKey: "sharp", value: "sharp" },
 ];
 
 const HOME_LAYOUT_OPTIONS = [
-  { label: "Hero", value: "hero" },
-  { label: "Compact", value: "compact" },
-  { label: "Grid", value: "grid" },
+  { labelKey: "hero", value: "hero" },
+  { labelKey: "compact", value: "compact" },
+  { labelKey: "grid", value: "grid" },
 ];
 
 const MENU_CARD_STYLE_OPTIONS = [
-  { label: "Image Top", value: "image-top" },
-  { label: "Image Left", value: "image-left" },
-  { label: "Minimal", value: "minimal" },
+  { labelKey: "imageTop", value: "image-top" },
+  { labelKey: "imageLeft", value: "image-left" },
+  { labelKey: "minimal", value: "minimal" },
 ];
 
 const THEME_MODE_OPTIONS = [
-  { label: "Light", value: "light" },
-  { label: "Dark", value: "dark" },
-  { label: "System", value: "system" },
+  { labelKey: "light", value: "light" },
+  { labelKey: "dark", value: "dark" },
+  { labelKey: "system", value: "system" },
 ];
 
 const isRecord = (value: unknown): value is Record<string, unknown> => {
@@ -263,6 +266,8 @@ function ColorControl({
   onChange,
   value,
 }: ColorControlProps) {
+  const tRegister = useTranslations("register");
+
   return (
     <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.04)]">
       <div className="mb-3 flex items-start justify-between gap-3">
@@ -287,7 +292,7 @@ function ColorControl({
           style={{ backgroundColor: value }}
         />
         <Input
-          aria-label={`${label} hex value`}
+          aria-label={tRegister("branding.hexValue", { label })}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           className="h-9 border-0 bg-transparent px-0 font-mono text-sm shadow-none focus:ring-0"
@@ -433,6 +438,20 @@ export function TenantInfoStep({
   const validationMessages = useMemo(() => {
     return createRegisterValidationMessages(tValidation);
   }, [tValidation]);
+  const localizeOptions = (
+    options: ReadonlyArray<{
+      label?: string;
+      labelKey: string | null;
+      value: string;
+    }>,
+  ) =>
+    options.map((option) => ({
+      label: option.labelKey
+        ? tRegister(`branding.options.${option.labelKey}`)
+        : (option.label ?? option.value),
+      value: option.value,
+    }));
+
   const translatedTenantSchema = useMemo(() => {
     return createTenantSchema(validationMessages);
   }, [validationMessages]);
@@ -736,7 +755,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
           <FormInput
             ref={refs.tenantName}
             label={tRegister("fields.tenantName.requiredLabel")}
-            placeholder="Indus Foods Group"
+            placeholder={tRegister("branding.examples.tenantName")}
             value={formData.tenant.name || ""}
             onChange={(val: string) => {
               setTenantSameAsOwner(false);
@@ -761,7 +780,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
           </label>
 
           <PremiumImageDropzone
-            alt="tenant logo preview"
+            alt={tRegister("branding.alt.tenantLogo")}
             helperText={tRegister("upload.helper2Mb")}
             label={tRegister("tenant.logo.label")}
             onFileSelect={handleTenantLogoSelect}
@@ -784,7 +803,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
           <FormInput
             ref={refs.tenantBio}
             label={tRegister("fields.tenantBio.optionalLabel")}
-            placeholder="Leading hospitality group in South Asia."
+            placeholder={tRegister("branding.examples.tenantBio")}
             value={formData.tenant.bio || ""}
             onChange={(val: string) => {
               updateFormData("tenant", { bio: val });
@@ -812,7 +831,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
           <FormInput
             ref={refs.restaurantName}
             label={tRegister("fields.restaurantName.requiredLabel")}
-            placeholder="KFC Pakistan"
+            placeholder={tRegister("branding.examples.restaurantName")}
             value={formData.restaurant.name || ""}
           onChange={(val: string) => {
             updateFormData("restaurant", { name: val });
@@ -840,7 +859,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
           </label>
 
           <PremiumImageDropzone
-            alt="restaurant logo preview"
+            alt={tRegister("branding.alt.restaurantLogo")}
             helperText={tRegister("upload.helper2Mb")}
             label={tRegister("restaurant.logo.label")}
             onFileSelect={handleRestaurantLogoSelect}
@@ -865,7 +884,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
           <FormInput
             ref={refs.tagline}
             label={tRegister("fields.tagline.optionalLabel")}
-            placeholder="It's Finger Lickin' Good"
+            placeholder={tRegister("branding.examples.tagline")}
             value={formData.restaurant.tagline || ""}
             onChange={(val: string) => {
               updateFormData("restaurant", { tagline: val });
@@ -976,8 +995,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                   {tRegister("branding.title")}
                 </h2>
                 <p className="mt-1 text-sm text-gray-500">
-                  Admin-panel branding defaults are prefilled. Open advanced groups
-                  only when you want deeper control.
+                  {tRegister("branding.intro")}
                 </p>
               </div>
             </div>
@@ -985,15 +1003,15 @@ const handleRestaurantLogoSelect = async (file: File) => {
             <div className="grid gap-3 sm:grid-cols-3">
               {[
                 {
-                  label: "Primary",
+                  label: tRegister("branding.controls.primary"),
                   value: getBrandingString(["primaryColor"], "#c1000a"),
                 },
                 {
-                  label: "Accent",
+                  label: tRegister("branding.controls.accent"),
                   value: getBrandingString(["accentColor"], "#F59E0B"),
                 },
                 {
-                  label: "Background",
+                  label: tRegister("branding.controls.background"),
                   value: getBrandingString(["backgroundColor"], "#F5F5F5"),
                 },
               ].map((item) => (
@@ -1054,7 +1072,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
               }}
             >
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">
-                Storefront sample
+                {tRegister("branding.storefrontSample")}
               </p>
               <div className="flex flex-wrap gap-2">
                 <span
@@ -1066,7 +1084,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     ),
                   }}
                 >
-                  Featured
+                  {tRegister("branding.featured")}
                 </span>
                 <span
                   className="rounded-full px-3 py-2 text-xs font-semibold text-white"
@@ -1077,7 +1095,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     ),
                   }}
                 >
-                  New
+                  {tRegister("branding.newLabel")}
                 </span>
               </div>
             </div>
@@ -1087,8 +1105,8 @@ const handleRestaurantLogoSelect = async (file: File) => {
         <div className="space-y-5 p-5 lg:p-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             <ColorControl
-              description="Buttons, active states, and checkout highlights."
-              label="Primary Brand Color"
+              description={tRegister("branding.descriptions.primary")}
+              label={tRegister("branding.controls.primaryBrandColor")}
               value={getBrandingString(["primaryColor"], "#c1000a")}
               onChange={(value) => {
                 updateBrandingMany([
@@ -1102,8 +1120,8 @@ const handleRestaurantLogoSelect = async (file: File) => {
               }}
             />
             <ColorControl
-              description="Supporting typography and dark accents."
-              label="Secondary Color"
+              description={tRegister("branding.descriptions.secondary")}
+              label={tRegister("branding.controls.secondaryColor")}
               value={getBrandingString(["secondaryColor"], "#030401")}
               onChange={(value) => {
                 updateBrandingMany([
@@ -1115,8 +1133,8 @@ const handleRestaurantLogoSelect = async (file: File) => {
               }}
             />
             <ColorControl
-              description="Badges, promos, warnings, and secondary CTAs."
-              label="Accent Color"
+              description={tRegister("branding.descriptions.accent")}
+              label={tRegister("branding.controls.accentColor")}
               value={getBrandingString(["accentColor"], "#F59E0B")}
               onChange={(value) => {
                 updateBrandingMany([
@@ -1128,8 +1146,8 @@ const handleRestaurantLogoSelect = async (file: File) => {
               }}
             />
             <ColorControl
-              description="Default storefront and app background."
-              label="Background Color"
+              description={tRegister("branding.descriptions.background")}
+              label={tRegister("branding.controls.backgroundColor")}
               value={getBrandingString(["backgroundColor"], "#F5F5F5")}
               onChange={(value) => {
                 updateBrandingMany([
@@ -1141,8 +1159,8 @@ const handleRestaurantLogoSelect = async (file: File) => {
               }}
             />
             <ColorControl
-              description="Readable body text color for light theme."
-              label="Text Color"
+              description={tRegister("branding.descriptions.text")}
+              label={tRegister("branding.controls.textColor")}
               value={getBrandingString(["textColor"], "#030401")}
               onChange={(value) => {
                 updateBrandingMany([
@@ -1153,8 +1171,8 @@ const handleRestaurantLogoSelect = async (file: File) => {
               }}
             />
             <TextControl
-              description="Use px values like 12px to match admin defaults."
-              label="Border Radius"
+              description={tRegister("branding.descriptions.radius")}
+              label={tRegister("branding.controls.borderRadius")}
               placeholder="12px"
               value={getBrandingString(["borderRadius"], "12px")}
               onChange={(value) => {
@@ -1169,8 +1187,8 @@ const handleRestaurantLogoSelect = async (file: File) => {
 
           <AdvancedPanel
             icon={<Sparkles className="h-5 w-5" />}
-            summary="Open this panel to tune typography, dark theme, app, checkout, and brand assets."
-            title="Advanced Branding Options"
+            summary={tRegister("branding.descriptions.advanced")}
+            title={tRegister("branding.advancedTitle")}
           >
             <div className="space-y-5">
               <section className="rounded-2xl border border-white bg-white/90 p-4 shadow-[0_16px_45px_rgba(15,23,42,0.04)]">
@@ -1180,19 +1198,19 @@ const handleRestaurantLogoSelect = async (file: File) => {
                   </span>
                   <div>
                     <h3 className="text-sm font-semibold text-gray-900">
-                      Typography & Layout
+                      {tRegister("branding.sections.typographyTitle")}
                     </h3>
                     <p className="text-xs text-gray-500">
-                      Font families, button style, and card/list rendering.
+                      {tRegister("branding.sections.typographyDescription")}
                     </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                   <SelectControl
-                    description="Body font used across storefront surfaces."
-                    label="Body Font Family"
-                    options={FONT_OPTIONS}
+                    description={tRegister("branding.descriptions.bodyFont")}
+                    label={tRegister("branding.controls.bodyFont")}
+                    options={localizeOptions(FONT_OPTIONS)}
                     value={getBrandingString(["fontFamily"], DEFAULT_FONT_FAMILY)}
                     onChange={(value) => {
                       updateBrandingMany([
@@ -1202,9 +1220,9 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }}
                   />
                   <SelectControl
-                    description="Heading font for storefront titles."
-                    label="Heading Font Family"
-                    options={FONT_OPTIONS}
+                    description={tRegister("branding.descriptions.headingFont")}
+                    label={tRegister("branding.controls.headingFont")}
+                    options={localizeOptions(FONT_OPTIONS)}
                     value={getBrandingString(
                       ["headingFontFamily"],
                       DEFAULT_FONT_FAMILY
@@ -1217,9 +1235,9 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }}
                   />
                   <SelectControl
-                    description="Primary button shape preference."
-                    label="Button Style"
-                    options={BUTTON_STYLE_OPTIONS}
+                    description={tRegister("branding.descriptions.buttonStyle")}
+                    label={tRegister("branding.controls.buttonStyle")}
+                    options={localizeOptions(BUTTON_STYLE_OPTIONS)}
                     value={getBrandingString(["buttonStyle"], "rounded")}
                     onChange={(value) => {
                       updateBrandingMany([
@@ -1229,16 +1247,16 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }}
                   />
                   <SelectControl
-                    description="Default storefront color mode."
-                    label="Theme Mode"
-                    options={THEME_MODE_OPTIONS}
+                    description={tRegister("branding.descriptions.themeMode")}
+                    label={tRegister("branding.controls.themeMode")}
+                    options={localizeOptions(THEME_MODE_OPTIONS)}
                     value={getBrandingString(["theme", "mode"], "light")}
                     onChange={(value) => updateBranding(["theme", "mode"], value)}
                   />
                   <SelectControl
-                    description="Main storefront landing layout."
-                    label="Home Layout"
-                    options={HOME_LAYOUT_OPTIONS}
+                    description={tRegister("branding.descriptions.homeLayout")}
+                    label={tRegister("branding.controls.homeLayout")}
+                    options={localizeOptions(HOME_LAYOUT_OPTIONS)}
                     value={getBrandingString(["theme", "homeLayout"], "hero")}
                     onChange={(value) => {
                       updateBrandingMany([
@@ -1248,9 +1266,9 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }}
                   />
                   <SelectControl
-                    description="Menu item presentation style."
-                    label="Menu Card Style"
-                    options={MENU_CARD_STYLE_OPTIONS}
+                    description={tRegister("branding.descriptions.menuCards")}
+                    label={tRegister("branding.controls.menuCardStyle")}
+                    options={localizeOptions(MENU_CARD_STYLE_OPTIONS)}
                     value={getBrandingString(["theme", "menuCardStyle"], "image-top")}
                     onChange={(value) => {
                       updateBrandingMany([
@@ -1269,17 +1287,17 @@ const handleRestaurantLogoSelect = async (file: File) => {
                   </span>
                   <div>
                     <h3 className="text-sm font-semibold text-gray-900">
-                      Dark Theme Palette
+                      {tRegister("branding.sections.darkTitle")}
                     </h3>
                     <p className="text-xs text-gray-500">
-                      Colors for system/dark mode and alternate storefront contrast.
+                      {tRegister("branding.sections.darkDescription")}
                     </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                   <ColorControl
-                    label="Dark Primary Brand Color"
+                    label={tRegister("branding.controls.darkPrimary")}
                     value={getBrandingString(["dark", "primaryColor"], "#FF4D57")}
                     onChange={(value) => {
                       updateBrandingMany([
@@ -1289,7 +1307,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }}
                   />
                   <ColorControl
-                    label="Dark Secondary Color"
+                    label={tRegister("branding.controls.darkSecondary")}
                     value={getBrandingString(["dark", "secondaryColor"], "#F5F5F5")}
                     onChange={(value) => {
                       updateBrandingMany([
@@ -1299,7 +1317,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }}
                   />
                   <ColorControl
-                    label="Dark Accent Color"
+                    label={tRegister("branding.controls.darkAccent")}
                     value={getBrandingString(["dark", "accentColor"], "#FBBF24")}
                     onChange={(value) => {
                       updateBrandingMany([
@@ -1309,7 +1327,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }}
                   />
                   <ColorControl
-                    label="Dark Background Color"
+                    label={tRegister("branding.controls.darkBackground")}
                     value={getBrandingString(["dark", "backgroundColor"], "#030401")}
                     onChange={(value) => {
                       updateBrandingMany([
@@ -1319,7 +1337,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }}
                   />
                   <ColorControl
-                    label="Dark Text Color"
+                    label={tRegister("branding.controls.darkText")}
                     value={getBrandingString(["dark", "textColor"], "#F5F5F5")}
                     onChange={(value) => {
                       updateBrandingMany([
@@ -1338,10 +1356,10 @@ const handleRestaurantLogoSelect = async (file: File) => {
                   </span>
                   <div>
                     <h3 className="text-sm font-semibold text-gray-900">
-                      App & Checkout
+                      {tRegister("branding.sections.appTitle")}
                     </h3>
                     <p className="text-xs text-gray-500">
-                      Configure storefront behavior, labels, and checkout visuals.
+                      {tRegister("branding.sections.appDescription")}
                     </p>
                   </div>
                 </div>
@@ -1349,34 +1367,34 @@ const handleRestaurantLogoSelect = async (file: File) => {
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                   <ToggleControl
                     checked={getBrandingBoolean(["app", "showTagline"], true)}
-                    description="Show restaurant tagline in app/storefront."
-                    label="Show Tagline"
+                    description={tRegister("branding.descriptions.showTagline")}
+                    label={tRegister("branding.controls.showTagline")}
                     onChange={(value) =>
                       updateBranding(["app", "showTagline"], value)
                     }
                   />
                   <ToggleControl
                     checked={getBrandingBoolean(["app", "showHeroBanner"], true)}
-                    description="Show hero banner on customer home."
-                    label="Show Hero Banner"
+                    description={tRegister("branding.descriptions.showHero")}
+                    label={tRegister("branding.controls.showHero")}
                     onChange={(value) =>
                       updateBranding(["app", "showHeroBanner"], value)
                     }
                   />
                   <ColorControl
-                    label="App Splash Color"
+                    label={tRegister("branding.controls.appSplash")}
                     value={getBrandingString(["app", "splashColor"], "#c1000a")}
                     onChange={(value) => updateBranding(["app", "splashColor"], value)}
                   />
                   <ColorControl
-                    label="Status Bar Color"
+                    label={tRegister("branding.controls.statusBar")}
                     value={getBrandingString(["app", "statusBarColor"], "#030401")}
                     onChange={(value) =>
                       updateBranding(["app", "statusBarColor"], value)
                     }
                   />
                   <ColorControl
-                    label="Bottom Nav Color"
+                    label={tRegister("branding.controls.bottomNav")}
                     value={getBrandingString(["app", "bottomNavColor"], "#F5F5F5")}
                     onChange={(value) =>
                       updateBranding(["app", "bottomNavColor"], value)
@@ -1384,8 +1402,8 @@ const handleRestaurantLogoSelect = async (file: File) => {
                   />
                   <ToggleControl
                     checked={getBrandingBoolean(["checkout", "showLogo"], true)}
-                    description="Show brand logo during checkout."
-                    label="Checkout Logo"
+                    description={tRegister("branding.descriptions.checkoutLogo")}
+                    label={tRegister("branding.controls.checkoutLogo")}
                     onChange={(value) =>
                       updateBranding(["checkout", "showLogo"], value)
                     }
@@ -1395,26 +1413,26 @@ const handleRestaurantLogoSelect = async (file: File) => {
                       ["checkout", "showSupportContact"],
                       true
                     )}
-                    description="Show support contact during checkout."
-                    label="Checkout Support Contact"
+                    description={tRegister("branding.descriptions.checkoutSupport")}
+                    label={tRegister("branding.controls.checkoutSupport")}
                     onChange={(value) =>
                       updateBranding(["checkout", "showSupportContact"], value)
                     }
                   />
                   <TextControl
-                    description="Message shown after a successful order."
-                    label="Checkout Success Message"
-                    placeholder="Thank you for ordering with us."
+                    description={tRegister("branding.descriptions.successMessage")}
+                    label={tRegister("branding.controls.checkoutSuccessMessage")}
+                    placeholder={tRegister("branding.checkoutSuccessPlaceholder")}
                     value={getBrandingString(
                       ["checkout", "successMessage"],
-                      "Thank you for ordering with us."
+                      tRegister("branding.checkoutSuccessPlaceholder")
                     )}
                     onChange={(value) =>
                       updateBranding(["checkout", "successMessage"], value)
                     }
                   />
                   <ColorControl
-                    label="Checkout Highlight Color"
+                    label={tRegister("branding.controls.checkoutHighlight")}
                     value={getBrandingString(
                       ["checkout", "highlightColor"],
                       "#c1000a"
@@ -1424,21 +1442,21 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }
                   />
                   <ColorControl
-                    label="Checkout Success Color"
+                    label={tRegister("branding.controls.checkoutSuccess")}
                     value={getBrandingString(["checkout", "successColor"], "#00A63E")}
                     onChange={(value) =>
                       updateBranding(["checkout", "successColor"], value)
                     }
                   />
                   <ColorControl
-                    label="Checkout Warning Color"
+                    label={tRegister("branding.controls.checkoutWarning")}
                     value={getBrandingString(["checkout", "warningColor"], "#F59E0B")}
                     onChange={(value) =>
                       updateBranding(["checkout", "warningColor"], value)
                     }
                   />
                   <ColorControl
-                    label="Checkout Error Color"
+                    label={tRegister("branding.controls.checkoutError")}
                     value={getBrandingString(["checkout", "errorColor"], "#c1000a")}
                     onChange={(value) =>
                       updateBranding(["checkout", "errorColor"], value)
@@ -1454,23 +1472,23 @@ const handleRestaurantLogoSelect = async (file: File) => {
                   </span>
                   <div>
                     <h3 className="text-sm font-semibold text-gray-900">
-                      Brand Assets
+                      {tRegister("branding.sections.assetsTitle")}
                     </h3>
                     <p className="text-xs text-gray-500">
-                      Add brand assets and logos for complete storefront branding.
+                      {tRegister("branding.sections.assetsDescription")}
                     </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <TextControl
-                    label="Restaurant Logo URL"
+                    label={tRegister("branding.controls.restaurantLogoUrl")}
                     placeholder="https://cdn.example.com/logo.png"
                     value={getBrandingString(["assets", "logoUrl"], "")}
                     onChange={(value) => updateBranding(["assets", "logoUrl"], value)}
                   />
                   <TextControl
-                    label="Cover Image URL"
+                    label={tRegister("branding.controls.coverImageUrl")}
                     placeholder="https://cdn.example.com/cover.png"
                     value={getBrandingString(["assets", "coverImage"], "")}
                     onChange={(value) =>
@@ -1478,7 +1496,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }
                   />
                   <TextControl
-                    label="Hero Banner URL"
+                    label={tRegister("branding.controls.heroBannerUrl")}
                     placeholder="https://cdn.example.com/hero.png"
                     value={getBrandingString(["assets", "heroBannerUrl"], "")}
                     onChange={(value) =>
@@ -1486,7 +1504,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }
                   />
                   <TextControl
-                    label="Placeholder Image URL"
+                    label={tRegister("branding.controls.placeholderImageUrl")}
                     placeholder="https://cdn.example.com/placeholder.png"
                     value={getBrandingString(["assets", "placeholderImage"], "")}
                     onChange={(value) =>
@@ -1494,7 +1512,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }
                   />
                   <TextControl
-                    label="Favicon URL"
+                    label={tRegister("branding.controls.faviconUrl")}
                     placeholder="/favicon.ico"
                     value={getBrandingString(["assets", "faviconUrl"], "")}
                     onChange={(value) =>
@@ -1502,7 +1520,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }
                   />
                   <TextControl
-                    label="Primary Logo URL"
+                    label={tRegister("branding.controls.primaryLogoUrl")}
                     placeholder="https://cdn.example.com/logo-primary.png"
                     value={getBrandingString(
                       ["assets", "logos", "primaryLogoUrl"],
@@ -1513,7 +1531,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }
                   />
                   <TextControl
-                    label="Compact Logo URL"
+                    label={tRegister("branding.controls.compactLogoUrl")}
                     placeholder="https://cdn.example.com/logo-compact.png"
                     value={getBrandingString(
                       ["assets", "logos", "compactLogoUrl"],
@@ -1524,7 +1542,7 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }
                   />
                   <TextControl
-                    label="Asset Favicon URL"
+                    label={tRegister("branding.controls.assetFaviconUrl")}
                     placeholder="/favicon.ico"
                     value={getBrandingString(["assets", "logos", "faviconUrl"], "")}
                     onChange={(value) =>
@@ -1532,13 +1550,13 @@ const handleRestaurantLogoSelect = async (file: File) => {
                     }
                   />
                   <TextControl
-                    label="Logo for Light Backgrounds"
+                    label={tRegister("branding.controls.lightLogoUrl")}
                     placeholder="https://cdn.example.com/logo-light.png"
                     value={getBrandingString(["logo", "light"], "")}
                     onChange={(value) => updateBranding(["logo", "light"], value)}
                   />
                   <TextControl
-                    label="Logo for Dark Backgrounds"
+                    label={tRegister("branding.controls.darkLogoUrl")}
                     placeholder="https://cdn.example.com/logo-dark.png"
                     value={getBrandingString(["logo", "dark"], "")}
                     onChange={(value) => updateBranding(["logo", "dark"], value)}

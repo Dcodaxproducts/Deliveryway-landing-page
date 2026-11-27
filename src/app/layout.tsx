@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { onest } from "@/lib/fonts";
 import { AppChrome } from "@/components/layout/AppChrome";
+import deMessages from "@/messages/de.json";
 
 export const metadata: Metadata = {
   title: {
-    default: "DeliveryWay | Lieferplattform für Restaurants",
+    default: deMessages.metadata.title,
     template: "%s | DeliveryWay",
   },
   applicationName: "DeliveryWay",
-  description:
-    "DeliveryWay bietet Restaurants alle Werkzeuge, um Bestellungen, Lieferungen, Kunden und Abläufe auf einer Plattform zu verwalten.",
+  description: deMessages.metadata.description,
 };
 
 export default function RootLayout({
@@ -20,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="de">
-      <body className={`${onest.className}`}>
+      <body className={onest.className}>
         <AppChrome>{children}</AppChrome>
       </body>
     </html>

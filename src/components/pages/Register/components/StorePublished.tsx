@@ -142,6 +142,7 @@ function CredentialRow({
   label: string;
   value: string;
 }) {
+  const tRegister = useTranslations("register");
   const [visible, setVisible] = useState(!hidden);
   const displayValue = hidden && !visible ? "••••••••••" : value;
 
@@ -161,7 +162,11 @@ function CredentialRow({
           type="button"
           onClick={() => setVisible((current) => !current)}
           className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-600 transition hover:border-primary/40 hover:text-primary"
-          aria-label={visible ? "Hide password" : "Show password"}
+          aria-label={
+            visible
+              ? tRegister("published.visibility.hidePassword")
+              : tRegister("published.visibility.showPassword")
+          }
         >
           {visible ? <EyeOff size={17} /> : <Eye size={17} />}
         </button>
@@ -280,19 +285,19 @@ export function StorePublished({
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 text-sm font-medium text-white shadow-sm backdrop-blur">
                 <CheckCircle2 size={18} className="text-white" />
                 {isPendingApproval
-                  ? "Email verified"
+                  ? tRegister("published.pending.badge")
                   : tRegister("published.successBadge")}
               </div>
 
               <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
                 {isPendingApproval
-                  ? "Setup details saved"
+                  ? tRegister("published.pending.title")
                   : tRegister("published.title")}
               </h1>
 
               <p className="mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base">
                 {isPendingApproval
-                  ? "Your restaurant workspace has been created and email verification is complete. Package payment and account approval are still in review."
+                  ? tRegister("published.pending.description")
                   : tRegister("published.description")}
               </p>
             </div>
@@ -342,7 +347,7 @@ export function StorePublished({
 
                 <span className="w-fit rounded-full bg-green-50 px-4 py-2 text-xs font-semibold text-green-700">
                   {isPendingApproval
-                    ? "Pending approval"
+                    ? tRegister("published.pending.status")
                     : tRegister("published.summary.active")}
                 </span>
               </div>

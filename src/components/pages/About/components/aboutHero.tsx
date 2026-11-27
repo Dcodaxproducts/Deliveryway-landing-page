@@ -55,21 +55,21 @@ export function AboutHero() {
             <div className="flex -space-x-3">
               <Image
                 src="/about/User1.png"
-                alt="User 1"
+                alt={t("alt.customer", { number: 1 })}
                 width={40}
                 height={40}
                 className="rounded-full border-2 border-white"
               />
               <Image
                 src="/about/User2.png"
-                alt="User 2"
+                alt={t("alt.customer", { number: 2 })}
                 width={40}
                 height={40}
                 className="rounded-full border-2 border-white"
               />
               <Image
                 src="/about/User3.png"
-                alt="User 3"
+                alt={t("alt.customer", { number: 3 })}
                 width={40}
                 height={40}
                 className="rounded-full border-2 border-white"
@@ -90,7 +90,7 @@ export function AboutHero() {
           <div className="relative w-full max-w-md lg:max-w-full rounded-3xl shadow-2xl overflow-hidden">
             <Image
               src="/about/food.png"
-              alt="Food"
+              alt={t("alt.food")}
               width={600}
               height={320}
               className="w-full h-auto object-cover"

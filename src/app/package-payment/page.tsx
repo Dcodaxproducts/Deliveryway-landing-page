@@ -9,6 +9,7 @@ import {
   useStripe,
 } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
+import { useTranslations } from "next-intl";
 import { CheckCircle2, Clock3, CreditCard, FileText, Mail } from "lucide-react";
 import { toast } from "sonner";
 
@@ -176,6 +177,7 @@ const buildPublishedFormData = (
 };
 
 export default function PackagePaymentPage() {
+  const t = useTranslations("packagePayment");
   const [storedData, setStoredData] = useState<StoredSubscription>({});
   const [token, setToken] = useState("");
   const [otp, setOtp] = useState("");
@@ -212,7 +214,7 @@ export default function PackagePaymentPage() {
   const plan = storedData.subscription?.plan;
   const amount = Number(plan?.planPrice);
   const formattedAmount = useMemo(() => {
-    if (!Number.isFinite(amount)) return getString(plan?.planPrice, "Pending");
+    if (!Number.isFinite(amount)) return getString(plan?.planPrice, t("pending"));
 
     return new Intl.NumberFormat("en", {
       style: "currency",
@@ -239,12 +241,12 @@ export default function PackagePaymentPage() {
 
   const createSubscriptionPaymentAttempt = async () => {
     if (!subscriptionId) {
-      toast.error("Subscription ID is missing. Please register again.");
+      toast.error(t("errors.missingSubscription"));
       return;
     }
 
     if (!token) {
-      toast.error("Signup session is missing. Please register again.");
+      toast.error(t("errors.missingSession"));
       return;
     }
 
@@ -261,7 +263,7 @@ export default function PackagePaymentPage() {
           },
           body: JSON.stringify({
             currency: getString(plan?.currency) || undefined,
-            note: "Initial package subscription payment",
+            note: t("initialNote"),
           }),
         },
       );
@@ -272,7 +274,7 @@ export default function PackagePaymentPage() {
         throw new Error(
           getString(
             responseData.message,
-            "Unable to start subscription payment",
+            t("errors.startFailed"),
           ),
         );
       }
@@ -280,16 +282,16 @@ export default function PackagePaymentPage() {
       const nextPaymentSession = getPaymentSession(payload);
 
       if (!nextPaymentSession) {
-        throw new Error("Stripe payment session was not returned.");
+        throw new Error(t("errors.stripeSessionMissing"));
       }
 
       setPaymentSession(nextPaymentSession);
-      toast.success("Secure payment form is ready.");
+      toast.success(t("toasts.formReady"));
     } catch (error: unknown) {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Unable to start subscription payment",
+          : t("errors.startFailed"),
       );
     } finally {
       setPaymentLoading(false);
@@ -298,12 +300,12 @@ export default function PackagePaymentPage() {
 
   const verifyEmail = async () => {
     if (!token) {
-      toast.error("Signup token is missing. Please register again.");
+      toast.error(t("errors.missingToken"));
       return;
     }
 
     if (cleanedOtp.length !== 6) {
-      toast.error("Please enter the 6-digit OTP sent to your email.");
+      toast.error(t("errors.invalidOtp"));
       return;
     }
 
@@ -323,7 +325,7 @@ export default function PackagePaymentPage() {
 
       if (!response.ok) {
         throw new Error(
-          getString(responseData.message, "OTP verification failed"),
+          getString(responseData.message, t("errors.otpVerificationFailed")),
         );
       }
 
@@ -335,10 +337,10 @@ export default function PackagePaymentPage() {
       setStoredData(nextStoredData);
       setVerified(true);
       setOtp("");
-      toast.success("Email verified successfully.");
+      toast.success(t("toasts.emailVerified"));
     } catch (error: unknown) {
       toast.error(
-        error instanceof Error ? error.message : "OTP verification failed",
+        error instanceof Error ? error.message : t("errors.otpVerificationFailed"),
       );
     } finally {
       setOtpLoading(false);
@@ -348,7 +350,7 @@ export default function PackagePaymentPage() {
   const resendVerificationOtp = async () => {
     if (!ownerEmail) {
       toast.error(
-        "Owner email was not found. Please complete registration again.",
+        t("errors.ownerEmailMissing"),
       );
       return;
     }
@@ -372,16 +374,16 @@ export default function PackagePaymentPage() {
 
       if (!response.ok) {
         throw new Error(
-          getString(responseData.message, "Unable to resend OTP."),
+          getString(responseData.message, t("errors.resendFailed")),
         );
       }
 
       toast.success(
-        getString(responseData.message, "If account exists, OTP has been sent"),
+        getString(responseData.message, t("toasts.otpSent")),
       );
     } catch (error: unknown) {
       toast.error(
-        error instanceof Error ? error.message : "Unable to resend OTP.",
+        error instanceof Error ? error.message : t("errors.resendFailed"),
       );
     } finally {
       setResendOtpLoading(false);
@@ -407,13 +409,10 @@ export default function PackagePaymentPage() {
                 />
                 <div>
                   <p className="text-base font-semibold text-green-950">
-                    Email verified successfully
+                    {t("verified.title")}
                   </p>
                   <p className="mt-1 text-sm leading-6 text-green-800">
-                    Your workspace is created and your email is verified.
-                    Complete the secure package payment below; once Stripe
-                    confirms it, your account remains with the team for final
-                    approval.
+                    {t("verified.description")}
                   </p>
                 </div>
               </div>
@@ -424,7 +423,7 @@ export default function PackagePaymentPage() {
                   variant="outline"
                   className="h-11 w-full rounded-xl border-green-200 bg-white px-5 text-green-800 hover:bg-green-100 sm:w-auto"
                 >
-                  Contact support
+                  {t("contactSupport")}
                 </Button>
               </Link>
             </div>
@@ -463,15 +462,13 @@ export default function PackagePaymentPage() {
             <div>
               <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">
                 <CreditCard size={18} />
-                Package payment pending
+                {t("status.badge")}
               </div>
               <h1 className="text-2xl font-semibold text-slate-950 sm:text-3xl">
-                Your restaurant workspace has been created
+                {t("status.title")}
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-                Your workspace has been created. This package requires invoice
-                or manual payment before final activation. Please verify your
-                email now so your account can continue through review.
+                {t("status.description")}
               </p>
             </div>
           </div>
@@ -479,10 +476,10 @@ export default function PackagePaymentPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                Plan
+                {t("labels.plan")}
               </p>
               <p className="mt-2 text-lg font-semibold text-slate-950">
-                {getString(plan?.name, "Selected package plan")}
+                {getString(plan?.name, t("labels.selectedPlan"))}
               </p>
               <p className="mt-1 text-sm text-slate-500">
                 {getString(plan?.billingModel, "PLAN")} ·{" "}
@@ -492,32 +489,32 @@ export default function PackagePaymentPage() {
 
             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                Amount
+                {t("labels.amount")}
               </p>
               <p className="mt-2 text-lg font-semibold text-slate-950">
                 {formattedAmount}
               </p>
               <p className="mt-1 text-sm text-slate-500">
-                Payment status:{" "}
+                {t("labels.paymentStatus")} {" "}
                 {getString(storedData.subscription?.paymentStatus, "PENDING")}
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                Subscription ID
+                {t("labels.subscriptionId")}
               </p>
               <p className="mt-2 break-all text-sm font-semibold text-slate-950">
-                {getString(storedData.subscription?.id, "Not available")}
+                {getString(storedData.subscription?.id, t("labels.notAvailable"))}
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                Tenant ID
+                {t("labels.tenantId")}
               </p>
               <p className="mt-2 break-all text-sm font-semibold text-slate-950">
-                {getString(storedData.registration?.tenantId, "Not available")}
+                {getString(storedData.registration?.tenantId, t("labels.notAvailable"))}
               </p>
             </div>
           </div>
@@ -527,12 +524,10 @@ export default function PackagePaymentPage() {
               <FileText className="mt-0.5 shrink-0 text-amber-700" size={20} />
               <div>
                 <h2 className="text-sm font-semibold text-amber-950">
-                  Verify before payment
+                  {t("verification.title")}
                 </h2>
                 <p className="mt-1 text-sm leading-6 text-amber-800">
-                  Enter the 6-digit OTP first. After email verification, this
-                  page will show the secure Stripe payment form for your package
-                  subscription.
+                  {t("verification.description")}
                 </p>
               </div>
             </div>
@@ -546,15 +541,14 @@ export default function PackagePaymentPage() {
                 </div>
                 <div>
                   <h2 className="text-sm font-semibold text-slate-950">
-                    Verify your email now
+                    {t("verification.emailTitle")}
                   </h2>
                   <p className="mt-1 text-sm leading-6 text-slate-600">
-                    Enter the OTP sent to the owner email. Verification can be
-                    completed alongside your package payment.
+                    {t("verification.emailDescription")}
                   </p>
                   {ownerEmail ? (
                     <p className="mt-2 text-xs font-semibold text-slate-500">
-                      OTP sent to {ownerEmail}
+                      {t("verification.sentTo", { email: ownerEmail })}
                     </p>
                   ) : null}
                 </div>
@@ -564,7 +558,7 @@ export default function PackagePaymentPage() {
                 <Input
                   inputMode="numeric"
                   autoComplete="one-time-code"
-                  placeholder="Enter 6-digit OTP"
+                  placeholder={t("verification.placeholder")}
                   value={cleanedOtp}
                   onChange={(event) =>
                     setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))
@@ -586,10 +580,10 @@ export default function PackagePaymentPage() {
                   className="h-11 shrink-0 rounded-xl px-5"
                 >
                   {verified
-                    ? "Verified"
+                    ? t("verification.verified")
                     : otpLoading
-                      ? "Verifying..."
-                      : "Verify email now"}
+                      ? t("verification.verifying")
+                      : t("verification.verify")}
                 </Button>
               </div>
             </div>
@@ -604,16 +598,13 @@ export default function PackagePaymentPage() {
                 }
                 className="h-10 rounded-xl px-4"
               >
-                {resendOtpLoading ? "Sending OTP..." : "Resend OTP"}
+                {resendOtpLoading ? t("verification.sending") : t("verification.resend")}
               </Button>
             </div>
 
             {!token && !verified ? (
               <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-500">
-                We could not find the email verification session in this
-                browser. If you already verified your email, you can continue
-                with the payment support step. Otherwise, please restart
-                registration to receive a fresh OTP.
+                {t("verification.sessionMissing")}
               </p>
             ) : null}
           </div>
@@ -625,7 +616,7 @@ export default function PackagePaymentPage() {
                 variant="outline"
                 className="h-11 w-full rounded-xl px-5 sm:w-auto"
               >
-                Contact support / invoice payment
+                {t("invoiceSupport")}
               </Button>
             </Link>
           </div>
@@ -633,9 +624,7 @@ export default function PackagePaymentPage() {
           <div className="mt-8 flex items-start gap-3 rounded-2xl border border-green-100 bg-green-50 p-5">
             <Clock3 className="mt-0.5 shrink-0 text-green-700" size={20} />
             <p className="text-sm leading-6 text-green-800">
-              Your restaurant profile, branch, owner account, and package
-              subscription have been created. After email verification, payment
-              confirmation and account approval will continue.
+              {t("createdSummary")}
             </p>
           </div>
         </div>
@@ -665,19 +654,17 @@ function SubscriptionPaymentSection({
   setPaymentConfirmed,
   stripePromise,
 }: SubscriptionPaymentSectionProps) {
+  const t = useTranslations("packagePayment");
+
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-slate-950">
-            Pay package online
+            {t("online.title")}
           </h2>
           <p className="mt-1 text-sm leading-6 text-slate-600">
-            Complete the selected package payment securely. Amount due:{" "}
-            <span className="font-semibold text-slate-950">
-              {formattedAmount}
-            </span>
-            .
+            {t("online.description", { amount: formattedAmount })}
           </p>
         </div>
 
@@ -688,17 +675,16 @@ function SubscriptionPaymentSection({
           className="h-11 shrink-0 rounded-xl px-5"
         >
           {loading
-            ? "Preparing..."
+            ? t("online.preparing")
             : paymentSession
-              ? "Payment form ready"
-              : "Start secure payment"}
+              ? t("online.ready")
+              : t("online.start")}
         </Button>
       </div>
 
       {!canStartPayment && !paymentConfirmed ? (
         <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-500">
-          We could not find the active signup session for this browser. Please
-          complete registration again if you need to start a new online payment.
+          {t("online.sessionMissing")}
         </p>
       ) : null}
 
@@ -726,13 +712,14 @@ function SubscriptionPaymentForm({
   paymentConfirmed: boolean;
   setPaymentConfirmed: (confirmed: boolean) => void;
 }) {
+  const t = useTranslations("packagePayment");
   const stripe = useStripe();
   const elements = useElements();
   const [confirming, setConfirming] = useState(false);
 
   const submitPayment = async () => {
     if (!stripe || !elements) {
-      toast.error("Stripe payment form is still loading.");
+      toast.error(t("errors.paymentFormLoading"));
       return;
     }
 
@@ -745,7 +732,7 @@ function SubscriptionPaymentForm({
       });
 
       if (error) {
-        throw new Error(error.message || "Payment could not be confirmed.");
+        throw new Error(error.message || t("errors.paymentNotConfirmed"));
       }
 
       if (
@@ -755,18 +742,18 @@ function SubscriptionPaymentForm({
         setPaymentConfirmed(true);
         toast.success(
           paymentIntent.status === "succeeded"
-            ? "Payment received. Your account is pending final approval."
-            : "Payment is processing. Your account remains pending approval.",
+            ? t("toasts.paymentReceived")
+            : t("toasts.paymentProcessing"),
         );
         return;
       }
 
       toast.info(
-        "Payment confirmation is pending. Please check again shortly.",
+        t("toasts.confirmationPending"),
       );
     } catch (error: unknown) {
       toast.error(
-        error instanceof Error ? error.message : "Payment confirmation failed",
+        error instanceof Error ? error.message : t("errors.confirmationFailed"),
       );
     } finally {
       setConfirming(false);
@@ -777,8 +764,7 @@ function SubscriptionPaymentForm({
     <div className="space-y-4">
       {paymentConfirmed ? (
         <div className="rounded-xl bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
-          Payment received. Your subscription is being updated and your account
-          is pending final approval.
+          {t("online.received")}
         </div>
       ) : (
         <>
@@ -789,7 +775,7 @@ function SubscriptionPaymentForm({
             disabled={!stripe || !elements || confirming}
             className="h-11 rounded-xl px-5"
           >
-            {confirming ? "Confirming..." : "Confirm package payment"}
+            {confirming ? t("online.confirming") : t("online.confirm")}
           </Button>
         </>
       )}

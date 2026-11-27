@@ -57,7 +57,12 @@ export function I18nProvider({ children }: I18nProviderProps) {
   }, []);
 
   useEffect(() => {
+    const metadata = messagesByLocale[locale].metadata;
     document.documentElement.lang = locale;
+    document.title = metadata.title;
+    document
+      .querySelector<HTMLMetaElement>('meta[name="description"]')
+      ?.setAttribute("content", metadata.description);
   }, [locale]);
 
   const setLocale = useCallback((nextLocale: AppLocale) => {

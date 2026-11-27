@@ -942,12 +942,12 @@ export function BranchStep({
         .filter(Boolean);
 
       if (!rules.length || rules.some((rule) => !rule.postalCode || rule.deliveryFee === "")) {
-        toast.error("Add at least one postal code rule with postal code and delivery fee.");
+        toast.error(tRegister("branch.delivery.validation.postalRequired"));
         return false;
       }
 
       if (new Set(postalCodes).size !== postalCodes.length) {
-        toast.error("Postal code rules cannot contain duplicate postal codes.");
+        toast.error(tRegister("branch.delivery.validation.postalDuplicate"));
         return false;
       }
     }
@@ -971,7 +971,7 @@ export function BranchStep({
             band.toKm <= band.fromKm
         )
       ) {
-        toast.error("Add valid distance bands with from/to km and delivery fee.");
+        toast.error(tRegister("branch.delivery.validation.distanceInvalid"));
         return false;
       }
 
@@ -982,7 +982,7 @@ export function BranchStep({
       });
 
       if (hasOverlap) {
-        toast.error("Distance bands cannot overlap.");
+        toast.error(tRegister("branch.delivery.validation.distanceOverlap"));
         return false;
       }
     }
@@ -1000,7 +1000,7 @@ export function BranchStep({
             zone.polygon.length < 3
         )
       ) {
-        toast.error("Add at least one delivery zone with a name, fee, and three map points.");
+        toast.error(tRegister("branch.delivery.validation.zoneInvalid"));
         return false;
       }
     }

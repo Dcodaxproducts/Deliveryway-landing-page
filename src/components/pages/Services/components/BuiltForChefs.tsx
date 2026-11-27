@@ -17,7 +17,7 @@ export const BuiltForChefs = () => {
   <div className="relative  h-[400px] sm:h-[450px] lg:h-[500px] p-0">
     <Image
       src="/services/chef.png"
-      alt="Chef working"
+      alt={t("services.builtForChefs.imageAlt")}
       fill
       className="object-cover rounded-2xl "
       sizes="(max-width: 1024px) 100vw, 50vw"

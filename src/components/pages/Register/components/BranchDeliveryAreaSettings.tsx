@@ -1260,15 +1260,13 @@ export function BranchDeliveryAreaSettings({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                Optional branch controls
+                {tRegister("branch.experience.eyebrow")}
               </p>
               <h2 className="mt-2 text-[22px] font-semibold text-gray-950">
-                Branch Experience Settings
+                {tRegister("branch.experience.title")}
               </h2>
               <p className="mt-1 max-w-2xl text-sm text-gray-500">
-                Prefilled operational defaults for launch. These stay optional
-                for the user, but the complete settings object still goes to the
-                backend.
+                {tRegister("branch.experience.description")}
               </p>
             </div>
           </div>
@@ -1277,7 +1275,7 @@ export function BranchDeliveryAreaSettings({
         <div className="grid grid-cols-1 gap-5 p-5 lg:grid-cols-2 lg:p-6">
           <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.04)]">
             <FormInput
-              label="Delivery Time (minutes) (Optional)"
+              label={tRegister("branch.experience.deliveryTime")}
               placeholder="45"
               value={toInputNumber(settings.deliveryTime)}
               onChange={(val) =>
@@ -1288,7 +1286,7 @@ export function BranchDeliveryAreaSettings({
 
           <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.04)]">
             <FormInput
-              label="Table Count (Optional)"
+              label={tRegister("branch.experience.tableCount")}
               placeholder="0"
               value={toInputNumber(settings.tableCount)}
               onChange={(val) =>
@@ -1300,10 +1298,10 @@ export function BranchDeliveryAreaSettings({
           <label className="flex min-h-[96px] cursor-pointer items-center justify-between gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.04)] transition hover:border-primary/30">
             <span>
               <span className="block text-sm font-semibold text-gray-950">
-                Table Reservations (Optional)
+                {tRegister("branch.experience.tableReservations")}
               </span>
               <span className="mt-1 block text-xs leading-5 text-gray-500">
-                Allow customers to request table bookings.
+                {tRegister("branch.experience.tableReservationsDescription")}
               </span>
             </span>
             <Switch
@@ -1317,10 +1315,10 @@ export function BranchDeliveryAreaSettings({
           <label className="flex min-h-[96px] cursor-pointer items-center justify-between gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.04)] transition hover:border-primary/30">
             <span>
               <span className="block text-sm font-semibold text-gray-950">
-                Auto-accept Reservations (Optional)
+                {tRegister("branch.experience.autoAcceptReservations")}
               </span>
               <span className="mt-1 block text-xs leading-5 text-gray-500">
-                Confirm reservations automatically when enabled.
+                {tRegister("branch.experience.autoAcceptReservationsDescription")}
               </span>
             </span>
             <Switch
@@ -1333,7 +1331,7 @@ export function BranchDeliveryAreaSettings({
 
           <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.04)]">
             <FormInput
-              label="Branch Phone (Optional)"
+              label={tRegister("branch.experience.phone")}
               placeholder="+923001234567"
               value={settings.contact?.phone || ""}
               onChange={(val) => updateContact("phone", val)}
@@ -1342,7 +1340,7 @@ export function BranchDeliveryAreaSettings({
 
           <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.04)]">
             <FormInput
-              label="Branch WhatsApp (Optional)"
+              label={tRegister("branch.experience.whatsapp")}
               placeholder="+923001234567"
               value={settings.contact?.whatsapp || ""}
               onChange={(val) => updateContact("whatsapp", val)}
