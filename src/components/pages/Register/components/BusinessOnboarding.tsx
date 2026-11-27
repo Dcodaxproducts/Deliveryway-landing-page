@@ -8,10 +8,14 @@ import { TenantInfoStep } from "./TenantInfoStep";
 import { BranchStep } from "./BranchStep";
 import { SettingsStep } from "./SettingsStep";
 import { API_BASE_URL } from "@/lib/constants";
+import {
+  resolveLocalizedApiError,
+  withLocaleHeaders,
+} from "@/lib/localized-api";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { PackagePlan } from "@/types/package-plans";
 
 type PublishedResponseData = {
@@ -515,6 +519,7 @@ const buildBranchSettingsPayload = (settingsValue: unknown) => {
 
 export function BusinessOnboarding() {
   const tRegister = useTranslations("register");
+  const locale = useLocale();
   const [activeStep, setActiveStep] = useState<number>(1);
   const [publishedData, setPublishedData] = useState<PublishedResponseData | null>(null);
   const [selectedPackagePlanId, setSelectedPackagePlanId] = useState("");
@@ -754,7 +759,8 @@ export function BusinessOnboarding() {
 
       try {
         const response = await fetch(
-          `${API_BASE_URL}/v1/package-plans?page=1&limit=100&includeInactive=false`
+          `${API_BASE_URL}/v1/package-plans?page=1&limit=100&includeInactive=false`,
+          { headers: withLocaleHeaders(locale) },
         );
         const payload: unknown = await response.json();
         const responseData = normalizePlainObject(payload);
@@ -774,10 +780,13 @@ export function BusinessOnboarding() {
           });
 
         if (!response.ok) {
-          throw new Error(
-            getMessageValue(responseData.message) ||
-              "Unable to load package plans"
+          setPackagePlansError(
+            resolveLocalizedApiError(
+              payload,
+              tRegister("packagePlans.loadError"),
+            ),
           );
+          return;
         }
 
         if (!isMounted) return;
@@ -790,12 +799,10 @@ export function BusinessOnboarding() {
           setSelectedPackagePlanId(plans[0].id);
           localStorage.setItem("selectedPackagePlanId", plans[0].id);
         }
-      } catch (error: unknown) {
+      } catch {
         if (!isMounted) return;
 
-        setPackagePlansError(
-          error instanceof Error ? error.message : "Unable to load package plans"
-        );
+        setPackagePlansError(tRegister("packagePlans.loadError"));
       } finally {
         if (isMounted) {
           setPackagePlansLoading(false);
@@ -808,7 +815,7 @@ export function BusinessOnboarding() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [locale, tRegister]);
 
   /* ================= DERIVED VALUES ================= */
 
@@ -950,9 +957,9 @@ export function BusinessOnboarding() {
     try {
       const response = await fetch(`${API_BASE_URL}/v1/auth/register-tenant`, {
         method: "POST",
-        headers: {
+        headers: withLocaleHeaders(locale, {
           "Content-Type": "application/json",
-        },
+        }),
         body: JSON.stringify(payload),
       });
 
@@ -962,8 +969,7 @@ export function BusinessOnboarding() {
 
       if (!response.ok) {
         toast.error(
-          getMessageValue(responseData.message) ||
-            tRegister("toasts.registrationFailed")
+          resolveLocalizedApiError(data, tRegister("toasts.registrationFailed")),
         );
         return;
       }
@@ -1012,12 +1018,8 @@ export function BusinessOnboarding() {
       });
 
       toast.success(tRegister("toasts.registrationSuccessful"));
-    } catch (error: unknown) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : tRegister("toasts.genericError")
-      );
+    } catch {
+      toast.error(tRegister("toasts.genericError"));
     } finally {
       setLoading(false);
     }
@@ -1051,22 +1053,18 @@ export function BusinessOnboarding() {
 
       const res = await fetch(`${API_BASE_URL}/v1/auth/verify-email`, {
         method: "POST",
-        headers,
+        headers: withLocaleHeaders(locale, headers),
         body: JSON.stringify({
           otp: cleanedOtp,
         }),
       });
 
       const data: unknown = await res.json();
-      const responseData = normalizePlainObject(data);
-      const responseError = normalizePlainObject(responseData.error);
-
       if (!res.ok) {
-        throw new Error(
-            getMessageValue(responseData.message) ||
-            getMessageValue(responseError.message) ||
-            tRegister("otp.verificationFailed")
+        toast.error(
+          resolveLocalizedApiError(data, tRegister("otp.verificationFailed")),
         );
+        return;
       }
 
       toast.success(tRegister("otp.emailVerified"));
@@ -1090,12 +1088,8 @@ export function BusinessOnboarding() {
       setAccessToken("");
 
       setActiveStep(5);
-    } catch (error: unknown) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : tRegister("otp.verificationFailed")
-      );
+    } catch {
+      toast.error(tRegister("otp.verificationFailed"));
     } finally {
       setOtpLoading(false);
     }
@@ -1118,9 +1112,9 @@ export function BusinessOnboarding() {
         getMessageValue(publishedData?.restaurant?.restaurantId);
       const response = await fetch(`${API_BASE_URL}/v1/auth/resend-otp`, {
         method: "POST",
-        headers: {
+        headers: withLocaleHeaders(locale, {
           "Content-Type": "application/json",
-        },
+        }),
         body: JSON.stringify({
           email,
           ...(restaurantId ? { restaurantId } : {}),
@@ -1128,24 +1122,16 @@ export function BusinessOnboarding() {
         }),
       });
       const data: unknown = await response.json();
-      const responseData = normalizePlainObject(data);
-      const responseError = normalizePlainObject(responseData.error);
-
       if (!response.ok) {
-        throw new Error(
-          getMessageValue(responseData.message) ||
-            getMessageValue(responseError.message) ||
-            tRegister("otp.resendFailed")
+        toast.error(
+          resolveLocalizedApiError(data, tRegister("otp.resendFailed")),
         );
+        return;
       }
 
-      toast.success(
-        getMessageValue(responseData.message) || tRegister("otp.resendSent")
-      );
-    } catch (error: unknown) {
-      toast.error(
-        error instanceof Error ? error.message : tRegister("otp.resendFailed")
-      );
+      toast.success(tRegister("otp.resendSent"));
+    } catch {
+      toast.error(tRegister("otp.resendFailed"));
     } finally {
       setResendOtpLoading(false);
     }

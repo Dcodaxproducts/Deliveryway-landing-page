@@ -33,6 +33,7 @@ const ALLOWLIST = new Map([
   ["components/pages/Register/components/OrdersPublishStep.tsx|jsx|.food.com", "Example domain suffix"],
   ["components/pages/Register/components/OrdersPublishStep.tsx|jsx|https://food.com", "Example URL"],
   ["components/pages/Register/components/delivery/RadiusDeliverySettings.tsx|jsx|km", "International unit"],
+  ["components/ui/chart.tsx|expression|useChart must be used within a <ChartContainer />", "Developer-only invariant"],
 ]);
 
 const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
@@ -66,7 +67,13 @@ const hasWords = (text) => /[A-Za-zÄÖÜäöüß]/.test(text);
 
 const visibleFindings = async () => {
   const root = path.resolve("src");
-  const files = [...await filesUnder(path.join(root, "app")), ...await filesUnder(path.join(root, "components"))];
+  const files = [
+    ...await filesUnder(path.join(root, "app")),
+    ...await filesUnder(path.join(root, "components")),
+    ...(process.env.I18N_SCAN_EXTRA_FILE
+      ? [path.resolve(process.env.I18N_SCAN_EXTRA_FILE)]
+      : []),
+  ];
   const findings = [];
   for (const file of files) {
     const source = await readFile(file, "utf8");
@@ -81,7 +88,17 @@ const visibleFindings = async () => {
     const renderedLiteral = (node) => {
       if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) add(node, "expression", node.text);
       else if (ts.isParenthesizedExpression(node)) renderedLiteral(node.expression);
-      else if (ts.isConditionalExpression(node)) { renderedLiteral(node.whenTrue); renderedLiteral(node.whenFalse); }
+      else if (ts.isConditionalExpression(node)) {
+        renderedLiteral(node.whenTrue);
+        renderedLiteral(node.whenFalse);
+      } else if (
+        ts.isBinaryExpression(node) &&
+        (node.operatorToken.kind === ts.SyntaxKind.BarBarToken ||
+          node.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken)
+      ) {
+        renderedLiteral(node.left);
+        renderedLiteral(node.right);
+      }
     };
     const visit = (node) => {
       if (ts.isJsxText(node)) add(node, "jsx", node.getText(sf));
@@ -97,12 +114,18 @@ const visibleFindings = async () => {
       ) renderedLiteral(node.expression);
       if (ts.isCallExpression(node)) {
         const name = node.expression.getText(sf);
-        if (/^(toast\.(error|info|success|warning)|window\.alert|alert)$/.test(name)) {
-          for (const argument of node.arguments) {
-            if (ts.isStringLiteral(argument) || ts.isNoSubstitutionTemplateLiteral(argument)) add(argument, "notification", argument.text);
-            else if (ts.isConditionalExpression(argument)) { renderedLiteral(argument.whenTrue); renderedLiteral(argument.whenFalse); }
-          }
+        const isNotification =
+          /^(toast\.(error|info|success|warning)|window\.alert|alert)$/.test(name);
+        const isVisibleErrorState = /^set[A-Z][A-Za-z0-9]*(Error|Message)$/.test(name);
+        if (isNotification || isVisibleErrorState) {
+          for (const argument of node.arguments) renderedLiteral(argument);
         }
+      }
+      if (
+        ts.isNewExpression(node) &&
+        node.expression.getText(sf) === "Error"
+      ) {
+        for (const argument of node.arguments ?? []) renderedLiteral(argument);
       }
       ts.forEachChild(node, visit);
     };

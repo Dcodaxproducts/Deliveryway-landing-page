@@ -1053,11 +1053,11 @@ const handleRestaurantLogoSelect = async (file: File) => {
               />
               <div>
                 <p className="text-lg font-bold">
-                  {formData.restaurant.name || "Restaurant preview"}
+                  {formData.restaurant.name || tRegister("branding.preview.name")}
                 </p>
                 <p className="text-xs text-gray-500">
                   {formData.restaurant.tagline ||
-                    "A branded storefront preview for customers."}
+                    tRegister("branding.preview.description")}
                 </p>
               </div>
             </div>

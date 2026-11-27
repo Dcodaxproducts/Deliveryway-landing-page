@@ -9,7 +9,7 @@ import {
   useStripe,
 } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { CheckCircle2, Clock3, CreditCard, FileText, Mail } from "lucide-react";
 import { toast } from "sonner";
 
@@ -17,6 +17,10 @@ import { StorePublished } from "@/components/pages/Register/components/StorePubl
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { API_BASE_URL } from "@/lib/constants";
+import {
+  resolveLocalizedApiError,
+  withLocaleHeaders,
+} from "@/lib/localized-api";
 
 const PACKAGE_SUBSCRIPTION_STORAGE_KEY = "deliverywayPackageSubscription";
 const TENANT_SIGNUP_TOKEN_STORAGE_KEY = "tenantSignupToken";
@@ -178,6 +182,7 @@ const buildPublishedFormData = (
 
 export default function PackagePaymentPage() {
   const t = useTranslations("packagePayment");
+  const locale = useLocale();
   const [storedData, setStoredData] = useState<StoredSubscription>({});
   const [token, setToken] = useState("");
   const [otp, setOtp] = useState("");
@@ -216,12 +221,12 @@ export default function PackagePaymentPage() {
   const formattedAmount = useMemo(() => {
     if (!Number.isFinite(amount)) return getString(plan?.planPrice, t("pending"));
 
-    return new Intl.NumberFormat("en", {
+    return new Intl.NumberFormat(locale, {
       style: "currency",
       currency: getString(plan?.currency, "PKR"),
       maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
     }).format(amount);
-  }, [amount, plan?.currency, plan?.planPrice]);
+  }, [amount, locale, plan?.currency, plan?.planPrice, t]);
   const cleanedOtp = useMemo(() => otp.replace(/\D/g, "").slice(0, 6), [otp]);
   const canVerifyOtp = Boolean(token) && cleanedOtp.length === 6;
   const subscriptionId = getString(storedData.subscription?.id);
@@ -257,10 +262,10 @@ export default function PackagePaymentPage() {
         `${API_BASE_URL}/v1/payments/subscriptions/${subscriptionId}/attempts`,
         {
           method: "POST",
-          headers: {
+          headers: withLocaleHeaders(locale, {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
-          },
+          }),
           body: JSON.stringify({
             currency: getString(plan?.currency) || undefined,
             note: t("initialNote"),
@@ -268,31 +273,24 @@ export default function PackagePaymentPage() {
         },
       );
       const payload: unknown = await response.json();
-      const responseData = normalizeResponse(payload);
-
       if (!response.ok) {
-        throw new Error(
-          getString(
-            responseData.message,
-            t("errors.startFailed"),
-          ),
+        toast.error(
+          resolveLocalizedApiError(payload, t("errors.startFailed")),
         );
+        return;
       }
 
       const nextPaymentSession = getPaymentSession(payload);
 
       if (!nextPaymentSession) {
-        throw new Error(t("errors.stripeSessionMissing"));
+        toast.error(t("errors.stripeSessionMissing"));
+        return;
       }
 
       setPaymentSession(nextPaymentSession);
       toast.success(t("toasts.formReady"));
-    } catch (error: unknown) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : t("errors.startFailed"),
-      );
+    } catch {
+      toast.error(t("errors.startFailed"));
     } finally {
       setPaymentLoading(false);
     }
@@ -314,19 +312,18 @@ export default function PackagePaymentPage() {
     try {
       const response = await fetch(`${API_BASE_URL}/v1/auth/verify-email`, {
         method: "POST",
-        headers: {
+        headers: withLocaleHeaders(locale, {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
-        },
+        }),
         body: JSON.stringify({ otp: cleanedOtp }),
       });
       const payload: unknown = await response.json();
-      const responseData = normalizeResponse(payload);
-
       if (!response.ok) {
-        throw new Error(
-          getString(responseData.message, t("errors.otpVerificationFailed")),
+        toast.error(
+          resolveLocalizedApiError(payload, t("errors.otpVerificationFailed")),
         );
+        return;
       }
 
       const nextStoredData = {
@@ -338,10 +335,8 @@ export default function PackagePaymentPage() {
       setVerified(true);
       setOtp("");
       toast.success(t("toasts.emailVerified"));
-    } catch (error: unknown) {
-      toast.error(
-        error instanceof Error ? error.message : t("errors.otpVerificationFailed"),
-      );
+    } catch {
+      toast.error(t("errors.otpVerificationFailed"));
     } finally {
       setOtpLoading(false);
     }
@@ -360,9 +355,9 @@ export default function PackagePaymentPage() {
     try {
       const response = await fetch(`${API_BASE_URL}/v1/auth/resend-otp`, {
         method: "POST",
-        headers: {
+        headers: withLocaleHeaders(locale, {
           "Content-Type": "application/json",
-        },
+        }),
         body: JSON.stringify({
           email: ownerEmail,
           ...(restaurantId ? { restaurantId } : {}),
@@ -370,21 +365,14 @@ export default function PackagePaymentPage() {
         }),
       });
       const payload: unknown = await response.json();
-      const responseData = normalizeResponse(payload);
-
       if (!response.ok) {
-        throw new Error(
-          getString(responseData.message, t("errors.resendFailed")),
-        );
+        toast.error(resolveLocalizedApiError(payload, t("errors.resendFailed")));
+        return;
       }
 
-      toast.success(
-        getString(responseData.message, t("toasts.otpSent")),
-      );
-    } catch (error: unknown) {
-      toast.error(
-        error instanceof Error ? error.message : t("errors.resendFailed"),
-      );
+      toast.success(t("toasts.otpSent"));
+    } catch {
+      toast.error(t("errors.resendFailed"));
     } finally {
       setResendOtpLoading(false);
     }
@@ -732,7 +720,8 @@ function SubscriptionPaymentForm({
       });
 
       if (error) {
-        throw new Error(error.message || t("errors.paymentNotConfirmed"));
+        toast.error(t("errors.paymentNotConfirmed"));
+        return;
       }
 
       if (
@@ -751,10 +740,8 @@ function SubscriptionPaymentForm({
       toast.info(
         t("toasts.confirmationPending"),
       );
-    } catch (error: unknown) {
-      toast.error(
-        error instanceof Error ? error.message : t("errors.confirmationFailed"),
-      );
+    } catch {
+      toast.error(t("errors.confirmationFailed"));
     } finally {
       setConfirming(false);
     }

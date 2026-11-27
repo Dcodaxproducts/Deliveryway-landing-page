@@ -854,6 +854,10 @@
         "checkoutLogo": "Show the brand logo during checkout.",
         "checkoutSupport": "Show the support contact during checkout.",
         "successMessage": "Message shown after a successful order."
+      },
+      "preview": {
+        "name": "Restaurant preview",
+        "description": "A branded storefront preview for customers."
       }
     },
     "branch": {
@@ -1345,7 +1349,10 @@
         "status": "Pending approval"
       }
     },
-    "userProfileAlt": "Profile preview"
+    "userProfileAlt": "Profile preview",
+    "packagePlans": {
+      "loadError": "Unable to load package plans. Please try again."
+    }
   },
   "forms": {
     "fields": {
@@ -1479,7 +1486,8 @@
   },
   "metadata": {
     "title": "DeliveryWay | Restaurant delivery platform",
-    "description": "DeliveryWay gives restaurants all the tools they need to manage orders, deliveries, customers, and operations on one platform."
+    "description": "DeliveryWay gives restaurants all the tools they need to manage orders, deliveries, customers, and operations on one platform.",
+    "siteDescriptor": "Restaurant delivery platform"
   },
   "packagePayment": {
     "pending": "Pending",

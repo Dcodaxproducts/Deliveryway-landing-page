@@ -854,6 +854,10 @@
         "checkoutLogo": "Markenlogo während des Bezahlvorgangs anzeigen.",
         "checkoutSupport": "Supportkontakt während des Bezahlvorgangs anzeigen.",
         "successMessage": "Meldung nach einer erfolgreichen Bestellung."
+      },
+      "preview": {
+        "name": "Restaurantvorschau",
+        "description": "Eine Vorschau des Onlineshops im Markenauftritt für Ihre Gäste."
       }
     },
     "branch": {
@@ -1345,7 +1349,10 @@
         "status": "Freigabe ausstehend"
       }
     },
-    "userProfileAlt": "Vorschau des Profilbilds"
+    "userProfileAlt": "Vorschau des Profilbilds",
+    "packagePlans": {
+      "loadError": "Die Pakete konnten nicht geladen werden. Bitte versuchen Sie es erneut."
+    }
   },
   "forms": {
     "fields": {
@@ -1479,7 +1486,8 @@
   },
   "metadata": {
     "title": "DeliveryWay | Lieferplattform für Restaurants",
-    "description": "DeliveryWay bietet Restaurants alle Werkzeuge, um Bestellungen, Lieferungen, Kunden und Betriebsabläufe auf einer Plattform zu verwalten."
+    "description": "DeliveryWay bietet Restaurants alle Werkzeuge, um Bestellungen, Lieferungen, Kunden und Betriebsabläufe auf einer Plattform zu verwalten.",
+    "siteDescriptor": "Lieferplattform für Restaurants"
   },
   "packagePayment": {
     "pending": "Ausstehend",

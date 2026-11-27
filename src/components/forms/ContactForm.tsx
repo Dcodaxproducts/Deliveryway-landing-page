@@ -5,15 +5,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { API_BASE_URL } from "@/lib/constants";
+import {
+  resolveLocalizedApiError,
+  withLocaleHeaders,
+} from "@/lib/localized-api";
 import { useLandingSettings } from "@/components/providers/LandingSettingsProvider";
 import Link from "next/link";
-
-const getMessageValue = (value: unknown) => {
-  return typeof value === "string" ? value : "";
-};
 
 const normalizeResponse = (value: unknown) => {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value)
@@ -36,6 +36,7 @@ const isPublicRestaurant = (value: unknown): value is PublicRestaurant => {
 
 export const ContactForm = () => {
   const t = useTranslations();
+  const locale = useLocale();
   const landingSettings = useLandingSettings();
   const [loading, setLoading] = useState(false);
   const [restaurants, setRestaurants] = useState<PublicRestaurant[]>([]);
@@ -61,16 +62,20 @@ export const ContactForm = () => {
           });
           const response = await fetch(
             `${API_BASE_URL}/v1/restaurants/public?${params.toString()}`,
+            { headers: withLocaleHeaders(locale) },
           );
           const payload: unknown = await response.json();
           const responseData = normalizeResponse(payload);
           const meta = normalizeResponse(responseData.meta);
 
           if (!response.ok) {
-            throw new Error(
-              getMessageValue(responseData.message) ||
+            setRestaurantsError(
+              resolveLocalizedApiError(
+                payload,
                 t("forms.status.restaurantsLoadError"),
+              ),
             );
+            return;
           }
 
           const restaurantsPage = Array.isArray(responseData.data)
@@ -100,14 +105,10 @@ export const ContactForm = () => {
 
           return "";
         });
-      } catch (error: unknown) {
+      } catch {
         if (!isMounted) return;
 
-        setRestaurantsError(
-          error instanceof Error
-            ? error.message
-            : t("forms.status.restaurantsLoadError"),
-        );
+        setRestaurantsError(t("forms.status.restaurantsLoadError"));
       } finally {
         if (isMounted) {
           setRestaurantsLoading(false);
@@ -120,7 +121,7 @@ export const ContactForm = () => {
     return () => {
       isMounted = false;
     };
-  }, [t]);
+  }, [locale, t]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -143,9 +144,9 @@ export const ContactForm = () => {
         `${API_BASE_URL}/v1/public-content/contact-form?${query.toString()}`,
         {
           method: "POST",
-          headers: {
+          headers: withLocaleHeaders(locale, {
             "Content-Type": "application/json",
-          },
+          }),
           body: JSON.stringify({
             name: String(formData.get("name") || "").trim(),
             email: String(formData.get("email") || "").trim(),
@@ -159,18 +160,16 @@ export const ContactForm = () => {
       const submittedData = normalizeResponse(responseData.data);
 
       if (!response.ok || submittedData.submitted !== true) {
-        throw new Error(
-          getMessageValue(responseData.message) ||
-            t("forms.status.submitError"),
+        toast.error(
+          resolveLocalizedApiError(payload, t("forms.status.submitError")),
         );
+        return;
       }
 
       form.reset();
       toast.success(t("forms.status.submitSuccess"));
-    } catch (error: unknown) {
-      toast.error(
-        error instanceof Error ? error.message : t("forms.status.submitError"),
-      );
+    } catch {
+      toast.error(t("forms.status.submitError"));
     } finally {
       setLoading(false);
     }

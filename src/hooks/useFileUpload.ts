@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { API_BASE_URL } from "@/lib/constants";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 interface UploadResult {
   key: string;
@@ -31,6 +31,7 @@ export const useFileUpload = () => {
   const tCommon = useTranslations("common");
   const tErrors = useTranslations("errors");
   const tValidation = useTranslations("validation.register");
+  const locale = useLocale();
 
   const uploadFile = async (file: File): Promise<UploadResult | null> => {
     if (!file) return null;
@@ -56,6 +57,7 @@ export const useFileUpload = () => {
           const xhr = new XMLHttpRequest();
 
           xhr.open("POST", `${API_BASE_URL}/v1/storage/upload-image`);
+          xhr.setRequestHeader("Accept-Language", locale);
           if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
 
           /* 🔥 PROGRESS TRACK */

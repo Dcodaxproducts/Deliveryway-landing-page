@@ -1,8 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { API_BASE_URL } from "@/lib/constants";
+import { withLocaleHeaders } from "@/lib/localized-api";
 
 export type LandingHomeContentBlock = {
   headingEn: string | null;
@@ -205,13 +207,19 @@ export function LandingSettingsProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const locale = useLocale();
+  const tMetadata = useTranslations("metadata");
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
 
   useEffect(() => {
     const controller = new AbortController();
     const endpoint = `${API_BASE_URL.replace(/\/$/, "")}/v1/admin/global-settings/public/landing-page`;
 
-    void fetch(endpoint, { cache: "no-store", signal: controller.signal })
+    void fetch(endpoint, {
+      cache: "no-store",
+      headers: withLocaleHeaders(locale),
+      signal: controller.signal,
+    })
       .then((response) => (response.ok ? response.json() : null))
       .then((response) => {
         const data = response?.data;
@@ -269,11 +277,11 @@ export function LandingSettingsProvider({
       });
 
     return () => controller.abort();
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
-    document.title = `${settings.businessName} | Restaurant delivery platform`;
-  }, [settings.businessName]);
+    document.title = `${settings.businessName} | ${tMetadata("siteDescriptor")}`;
+  }, [settings.businessName, tMetadata]);
 
   return (
     <LandingSettingsContext.Provider value={settings}>

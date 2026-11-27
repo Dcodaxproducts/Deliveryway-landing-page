@@ -11,7 +11,8 @@ import {
 } from "@/lib/RegisterSchemas";
 import { useFileUpload } from "@/hooks/useFileUpload";
 import { API_BASE_URL } from "@/lib/constants";
-import { useTranslations } from "next-intl";
+import { withLocaleHeaders } from "@/lib/localized-api";
+import { useLocale, useTranslations } from "next-intl";
 
 type UserFormSection = {
   email?: string;
@@ -70,6 +71,7 @@ export function UserInfoStep({ formData, updateFormData, next }: Props) {
   const tCommon = useTranslations("common");
   const tRegister = useTranslations("register");
   const tValidation = useTranslations("validation");
+  const locale = useLocale();
   const validationMessages = useMemo(() => {
     return createRegisterValidationMessages(tValidation);
   }, [tValidation]);
@@ -141,9 +143,9 @@ export function UserInfoStep({ formData, updateFormData, next }: Props) {
       try {
         const response = await fetch(CHECK_EMAIL_ROLE_ENDPOINT, {
           method: "POST",
-          headers: {
+          headers: withLocaleHeaders(locale, {
             "Content-Type": "application/json",
-          },
+          }),
           body: JSON.stringify({
             email: normalizedEmail,
             role: EMAIL_ROLE,
@@ -158,7 +160,14 @@ export function UserInfoStep({ formData, updateFormData, next }: Props) {
           !result.success ||
           typeof result.data?.exists !== "boolean"
         ) {
-          throw new Error(result.message || tRegister("user.email.verifyFailed"));
+          setCheckedEmail(normalizedEmail);
+          setEmailCheckStatus("error");
+          setEmailCheckMessage(tRegister("user.email.verifyFailed"));
+          setErrors((prev) => ({
+            ...prev,
+            email: tRegister("user.email.verifyUnavailableWithRetry"),
+          }));
+          return;
         }
 
         const exists = result.data.exists;
@@ -169,9 +178,7 @@ export function UserInfoStep({ formData, updateFormData, next }: Props) {
         setEmailCheckStatus(canProceed ? "available" : "unavailable");
 
         if (canProceed) {
-          setEmailCheckMessage(
-            result.message || tRegister("user.email.available")
-          );
+          setEmailCheckMessage(tRegister("user.email.available"));
 
           setErrors((prev) => {
             const newErrors = { ...prev };
@@ -183,7 +190,7 @@ export function UserInfoStep({ formData, updateFormData, next }: Props) {
             ? tRegister("user.email.noAccountForRole")
             : tRegister("user.email.existsForRole");
 
-          const message = result.message || fallbackMessage;
+          const message = fallbackMessage;
 
           setEmailCheckMessage(message);
 
@@ -197,11 +204,7 @@ export function UserInfoStep({ formData, updateFormData, next }: Props) {
 
         setCheckedEmail(normalizedEmail);
         setEmailCheckStatus("error");
-        setEmailCheckMessage(
-          error instanceof Error
-            ? error.message
-            : tRegister("user.email.verifyUnavailable")
-        );
+        setEmailCheckMessage(tRegister("user.email.verifyUnavailable"));
 
         setErrors((prev) => ({
           ...prev,
@@ -214,7 +217,7 @@ export function UserInfoStep({ formData, updateFormData, next }: Props) {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [normalizedEmail, emailLooksValid, tRegister]);
+  }, [normalizedEmail, emailLooksValid, locale, tRegister]);
 
   /* ---------------- FILE UPLOAD ---------------- */
 const MAX_PROFILE_IMAGE_SIZE_MB = 20;
